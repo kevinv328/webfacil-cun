@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guía interactiva de estudio y autoevaluación sobre fundamentos de desarrollo web HTML, CSS y JavaScript.">
+  <title>WebFácil CUN | Guía Interactiva de Desarrollo Web</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Encabezado principal y menú de navegación -->
+  <header class="encabezado">
+    <div class="contenedor barra-superior">
+      <div class="marca">
+        <span class="insignia">CUN Digital</span>
+        <h1>WebFácil</h1>
+      </div>
+      <nav aria-label="Navegación principal">
+        <ul class="menu-navegacion">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#modulos">Módulos</a></li>
+          <li><a href="#autoevaluacion">Autoevaluación</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección de presentación -->
+    <section id="inicio" class="seccion-hero">
+      <div class="contenedor grid-hero">
+        <div class="hero-texto">
+          <p class="etiqueta-tema">Tema: Educación · Programación Web</p>
+          <h2>Aprende los fundamentos del desarrollo web front-end</h2>
+          <p>
+            Explora los conceptos clave de <strong>HTML5</strong>, <strong>CSS3</strong> y <strong>JavaScript</strong>,
+            despliega ejemplos prácticos en cada módulo y pon a prueba tus conocimientos con nuestra
+            autoevaluación interactiva.
+          </p>
+          <div class="acciones-hero">
+            <a href="#modulos" class="boton boton-primario">Explorar módulos</a>
+            <a href="#autoevaluacion" class="boton boton-secundario">Ir al cuestionario</a>
+          </div>
+        </div>
+        <div class="hero-imagen">
+          <img src="imagenes/ilustracion-web.svg" alt="Ilustración educativa sobre estructura HTML, estilos CSS e interactividad JavaScript">
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de módulos de estudio con botones interactivos -->
+    <section id="modulos" class="seccion-contenido">
+      <div class="contenedor">
+        <header class="cabecera-seccion">
+          <h2>Módulos de Estudio</h2>
+          <p>Revisa cada tecnología y pulsa el botón para desplegar una guía rápida y buenas prácticas.</p>
+        </header>
+
+        <div class="grid-modulos">
+          <!-- Módulo 1: HTML5 -->
+          <article class="tarjeta-modulo">
+            <span class="etiqueta-tecnologia html">Módulo 1 · Estructura</span>
+            <h3>HTML5 Semántico</h3>
+            <p>
+              Define el significado y la organización del contenido mediante etiquetas descriptivas que
+              mejoran la accesibilidad y el posicionamiento.
+            </p>
+            <button type="button" class="boton boton-detalle" data-objetivo="detalle-html" aria-expanded="false">
+              Ver clave práctica
+            </button>
+            <div id="detalle-html" class="detalle-oculto" hidden>
+              <h4>Buenas prácticas esenciales:</h4>
+              <ul>
+                <li>Usar etiquetas estructurales como <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code> y <code>&lt;footer&gt;</code>.</li>
+                <li>Vincular cada <code>&lt;label for="id"&gt;</code> con su control de formulario correspondiente.</li>
+                <li>Validar la sintaxis en el validador oficial del W3C.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Módulo 2: CSS3 -->
+          <article class="tarjeta-modulo">
+            <span class="etiqueta-tecnologia css">Módulo 2 · Presentación</span>
+            <h3>CSS3 y Diseño Adaptable</h3>
+            <p>
+              Controla colores, tipografía, espaciados y distribución visual mediante hojas de estilo externas
+              coherentes en distintos dispositivos.
+            </p>
+            <button type="button" class="boton boton-detalle" data-objetivo="detalle-css" aria-expanded="false">
+              Ver clave práctica
+            </button>
+            <div id="detalle-css" class="detalle-oculto" hidden>
+              <h4>Buenas prácticas esenciales:</h4>
+              <ul>
+                <li>Mantener un contraste alto entre textos, bordes y fondos para facilitar la lectura.</li>
+                <li>Organizar columnas y alineaciones con <strong>Flexbox</strong> y <strong>CSS Grid</strong>.</li>
+                <li>Adaptar bloques mediante consultas de medios (<code>@media</code>).</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Módulo 3: JavaScript -->
+          <article class="tarjeta-modulo">
+            <span class="etiqueta-tecnologia js">Módulo 3 · Interactividad</span>
+            <h3>JavaScript y el DOM</h3>
+            <p>
+              Permite responder a las acciones del usuario, validar datos ingresados y actualizar el contenido
+              de la página en tiempo real sin recargarla.
+            </p>
+            <button type="button" class="boton boton-detalle" data-objetivo="detalle-js" aria-expanded="false">
+              Ver clave práctica
+            </button>
+            <div id="detalle-js" class="detalle-oculto" hidden>
+              <h4>Buenas prácticas esenciales:</h4>
+              <ul>
+                <li>Separar la lógica en un archivo externo <code>script.js</code>.</li>
+                <li>Capturar acciones con <code>addEventListener</code> en lugar de atributos en línea.</li>
+                <li>Comprobar la consola del navegador para garantizar cero errores de ejecución.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de formulario de autoevaluación -->
+    <section id="autoevaluacion" class="seccion-contenido fondo-alterno">
+      <div class="contenedor contenedor-estrecho">
+        <header class="cabecera-seccion">
+          <h2>Autoevaluación Rápida</h2>
+          <p>Completa tus datos, responde las tres preguntas y verifica tu resultado al instante.</p>
+        </header>
+
+        <form id="form-evaluacion" class="formulario-evaluacion" novalidate>
+          <fieldset class="grupo-campos">
+            <legend>1. Identificación del estudiante</legend>
+            <div class="campo">
+              <label for="nombre-estudiante">Nombre completo:</label>
+              <input type="text" id="nombre-estudiante" name="nombre" placeholder="Ejemplo: Kevin Villegas" required minlength="3">
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo-campos">
+            <legend>2. Cuestionario de conceptos básicos</legend>
+
+            <div class="campo">
+              <label for="pregunta-1">Pregunta 1: ¿Cuál es la función principal de HTML5 en una página web?</label>
+              <select id="pregunta-1" name="pregunta1" required>
+                <option value="">-- Selecciona una respuesta --</option>
+                <option value="estilos">Definir colores, márgenes y animaciones visuales</option>
+                <option value="estructura">Estructurar el contenido y la semántica del documento</option>
+                <option value="servidor">Administrar bases de datos en el servidor</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="pregunta-2">Pregunta 2: ¿Qué atributo vincula una etiqueta &lt;label&gt; con el identificador de un campo?</label>
+              <select id="pregunta-2" name="pregunta2" required>
+                <option value="">-- Selecciona una respuesta --</option>
+                <option value="for">El atributo for</option>
+                <option value="href">El atributo href</option>
+                <option value="src">El atributo src</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="pregunta-3">Pregunta 3: ¿Qué método de JavaScript permite escuchar eventos como clics o envíos de formulario?</label>
+              <select id="pregunta-3" name="pregunta3" required>
+                <option value="">-- Selecciona una respuesta --</option>
+                <option value="querySelector">document.querySelector()</option>
+                <option value="addEventListener">elemento.addEventListener()</option>
+                <option value="parseInt">Number.parseInt()</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <div class="botones-formulario">
+            <button type="submit" class="boton boton-primario">Calificar respuestas</button>
+            <button type="button" id="btn-reiniciar" class="boton boton-secundario">Limpiar formulario</button>
+          </div>
+        </form>
+
+        <!-- Contenedor dinámico para mensajes de validación y calificación -->
+        <div id="panel-resultado" class="panel-resultado" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <!-- Sección de recursos externos -->
+    <section id="recursos" class="seccion-contenido">
+      <div class="contenedor">
+        <header class="cabecera-seccion">
+          <h2>Recursos Oficiales Recomendados</h2>
+          <p>Consulta documentación de referencia para profundizar en cada estándar web.</p>
+        </header>
+        <ul class="lista-recursos">
+          <li>
+            <a href="https://developer.mozilla.org/es/docs/Learn" target="_blank" rel="noopener noreferrer">
+              MDN Web Docs — Aprende desarrollo web
+            </a>
+          </li>
+          <li>
+            <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">
+              W3C Markup Validation Service — Validador oficial de HTML
+            </a>
+          </li>
+          <li>
+            <a href="https://www.w3schools.com/js/" target="_blank" rel="noopener noreferrer">
+              W3Schools — Guía práctica de JavaScript
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <p>Proyecto Académico ACA · Programación Web · Ingeniería de Sistemas — CUN Digital</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

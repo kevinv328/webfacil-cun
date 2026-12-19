@@ -1,0 +1,439 @@
+/* Variables de color, tipografía y espaciado */
+:root {
+  --color-primario: #1d4ed8;
+  --color-primario-oscuro: #1e3a8a;
+  --color-acento: #0f766e;
+  --color-fondo: #ffffff;
+  --color-fondo-suave: #f1f5f9;
+  --color-texto: #0f172a;
+  --color-texto-secundario: #334155;
+  --color-borde: #cbd5e1;
+  --color-exito-fondo: #ecfdf5;
+  --color-exito-borde: #059669;
+  --color-error-fondo: #fef2f2;
+  --color-error-borde: #dc2626;
+  --radio-borde: 10px;
+  --sombra-suave: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+/* Reinicio básico y configuración global */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+.contenedor {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.contenedor-estrecho {
+  max-width: 760px;
+}
+
+/* Encabezado y navegación con Flexbox */
+.encabezado {
+  background-color: var(--color-primario-oscuro);
+  color: #ffffff;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.marca h1 {
+  font-size: 1.45rem;
+  letter-spacing: 0.3px;
+}
+
+.insignia {
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.menu-navegacion {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.menu-navegacion a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.menu-navegacion a:hover,
+.menu-navegacion a:focus {
+  background-color: rgba(255, 255, 255, 0.18);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Sección Hero con CSS Grid */
+.seccion-hero {
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.grid-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.etiqueta-tema {
+  display: inline-block;
+  color: var(--color-acento);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-texto h2 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+  color: var(--color-primario-oscuro);
+}
+
+.hero-texto p {
+  color: var(--color-texto-secundario);
+  margin-bottom: 1.5rem;
+}
+
+.acciones-hero {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.hero-imagen img {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Botones */
+.boton {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.boton:hover {
+  transform: translateY(-1px);
+}
+
+.boton-primario {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}
+
+.boton-primario:hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+.boton-secundario {
+  background-color: #ffffff;
+  color: var(--color-primario-oscuro);
+  border-color: var(--color-primario-oscuro);
+}
+
+.boton-secundario:hover {
+  background-color: #e2e8f0;
+}
+
+.boton-detalle {
+  background-color: var(--color-acento);
+  color: #ffffff;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.boton-detalle:hover {
+  background-color: #115e59;
+}
+
+/* Secciones generales */
+.seccion-contenido {
+  padding: 3.5rem 0;
+}
+
+.fondo-alterno {
+  background-color: var(--color-fondo-suave);
+  border-top: 1px solid var(--color-borde);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.cabecera-seccion {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.cabecera-seccion h2 {
+  font-size: 1.75rem;
+  color: var(--color-primario-oscuro);
+  margin-bottom: 0.4rem;
+}
+
+.cabecera-seccion p {
+  color: var(--color-texto-secundario);
+}
+
+/* Cuadrícula de módulos */
+.grid-modulos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.tarjeta-modulo {
+  background-color: #ffffff;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1.5rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.etiqueta-tecnologia {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.etiqueta-tecnologia.html {
+  background-color: #ffedd5;
+  color: #9a3412;
+}
+
+.etiqueta-tecnologia.css {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.etiqueta-tecnologia.js {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.tarjeta-modulo h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.25rem;
+}
+
+.detalle-oculto {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--color-borde);
+  font-size: 0.93rem;
+}
+
+.detalle-oculto h4 {
+  margin-bottom: 0.5rem;
+  color: var(--color-primario-oscuro);
+}
+
+.detalle-oculto ul {
+  padding-left: 1.2rem;
+}
+
+.detalle-oculto li {
+  margin-bottom: 0.4rem;
+}
+
+/* Formulario accesible con contraste adecuado */
+.formulario-evaluacion {
+  background-color: #ffffff;
+  padding: 1.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-suave);
+}
+
+.grupo-campos {
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.grupo-campos legend {
+  font-weight: 700;
+  color: var(--color-primario-oscuro);
+  padding: 0 0.5rem;
+}
+
+.campo {
+  margin-bottom: 1.15rem;
+}
+
+.campo:last-child {
+  margin-bottom: 0;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--color-texto);
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font-size: 1rem;
+  color: var(--color-texto);
+  background-color: #ffffff;
+  border: 2px solid #64748b;
+  border-radius: 6px;
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--color-primario);
+  outline: 3px solid rgba(29, 78, 216, 0.25);
+}
+
+.botones-formulario {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+/* Panel de resultado dinámico */
+.panel-resultado {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radio-borde);
+  border-left: 6px solid transparent;
+}
+
+.panel-resultado.exito {
+  background-color: var(--color-exito-fondo);
+  border-color: var(--color-exito-borde);
+  color: #064e3b;
+}
+
+.panel-resultado.error {
+  background-color: var(--color-error-fondo);
+  border-color: var(--color-error-borde);
+  color: #7f1d1d;
+}
+
+.panel-resultado ul {
+  margin-top: 0.65rem;
+  padding-left: 1.25rem;
+}
+
+/* Lista de recursos */
+.lista-recursos {
+  list-style: none;
+  display: grid;
+  gap: 0.85rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.lista-recursos a {
+  display: block;
+  padding: 0.9rem 1.15rem;
+  background-color: var(--color-fondo-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  color: var(--color-primario-oscuro);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lista-recursos a:hover {
+  background-color: #dbeafe;
+}
+
+/* Pie de página */
+.pie-pagina {
+  background-color: var(--color-primario-oscuro);
+  color: #ffffff;
+  text-align: center;
+  padding: 1.35rem 0;
+  font-size: 0.92rem;
+}
+
+/* Diseño responsivo para tabletas y teléfonos */
+@media (max-width: 900px) {
+  .grid-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .acciones-hero {
+    justify-content: center;
+  }
+
+  .grid-modulos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .barra-superior {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-texto h2 {
+    font-size: 1.6rem;
+  }
+}
