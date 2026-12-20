@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <g fill="none" stroke-width="1.5">
+    <polygon points="120,160 155,100 190,160" stroke="#38bdf8" stroke-opacity="0.18">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-18; 0,0" dur="14s" repeatCount="indefinite"/>
+    </polygon>
+    <rect x="1220" y="140" width="46" height="46" rx="8" stroke="#14b8a6" stroke-opacity="0.18" transform="rotate(18 1243 163)">
+      <animateTransform attributeName="transform" type="rotate" from="18 1243 163" to="378 1243 163" dur="42s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="1300" cy="680" r="34" stroke="#3b82f6" stroke-opacity="0.18">
+      <animate attributeName="r" values="34;42;34" dur="12s" repeatCount="indefinite"/>
+    </circle>
+    <polygon points="160,720 190,695 220,720 190,745" stroke="#14b8a6" stroke-opacity="0.2">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 14,-12; 0,0" dur="16s" repeatCount="indefinite"/>
+    </polygon>
+  </g>
+</svg>

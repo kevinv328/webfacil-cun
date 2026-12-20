@@ -34,9 +34,17 @@ body {
 }
 code { font-family: Consolas, "Courier New", monospace; font-size: 0.88em; color: var(--color-cian); }
 
-/* Fondo animado */
+/* Fondo animado cambiante + figuras geométricas */
 .capa-fondo { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.capa-fondo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.92; transition: opacity 0.35s ease; }
+.capa-fondo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0.92; transition: opacity 0.8s ease;
+}
+.capa-fondo .capa-figuras { opacity: 0.65; }
+
+/* Silueta divisora entre secciones */
+.divisor-silueta { width: 100%; line-height: 0; margin-top: -2px; overflow: hidden; }
+.divisor-silueta img { width: 100%; height: 54px; display: block; object-fit: cover; }
 
 /* Barra de lectura */
 .barra-progreso {
@@ -106,7 +114,7 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 0.88em; color
 .punto-vivo { width: 8px; height: 8px; border-radius: 50%; background-color: #14b8a6; }
 
 /* Hero */
-.seccion-hero { background-color: rgba(9, 13, 22, 0.42); padding: 3.5rem 0; border-bottom: 1px solid var(--color-borde); }
+.seccion-hero { background-color: rgba(9, 13, 22, 0.42); padding: 3.5rem 0 2.5rem; }
 .grid-hero { display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: 2.5rem; }
 .etiqueta-tema { color: var(--color-acento); font-weight: 700; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 0.65rem; }
 .hero-texto h2 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 1rem; }
@@ -286,16 +294,15 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 0.88em; color
 .item-faq[open] summary::after { content: "−"; }
 .item-faq p { margin-top: 0.75rem; color: var(--color-texto-secundario); font-size: 0.94rem; }
 
-/* Autores (3 columnas centradas) */
+/* Autores (3 columnas limpias, solo avatar y nombre) */
 .grid-autores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 960px; margin: 0 auto; }
 .tarjeta-autor {
   background-color: var(--color-tarjeta); border: 1px solid var(--color-borde); border-radius: var(--radio-borde);
-  padding: 1.65rem; text-align: center; backdrop-filter: blur(6px); transition: transform 0.2s ease, border-color 0.2s ease;
+  padding: 1.8rem 1.4rem; text-align: center; backdrop-filter: blur(6px); transition: transform 0.2s ease, border-color 0.2s ease;
 }
 .tarjeta-autor:hover { transform: translateY(-5px); border-color: var(--color-cian); }
 .avatar-img { display: block; margin: 0 auto 1rem; border-radius: 50%; }
-.tarjeta-autor h3 { font-size: 1.12rem; margin-bottom: 0.3rem; }
-.rol-autor { font-size: 0.9rem; color: var(--color-texto-secundario); }
+.tarjeta-autor h3 { font-size: 1.1rem; line-height: 1.35; }
 
 /* Recursos */
 .lista-recursos { list-style: none; display: grid; gap: 0.85rem; max-width: 720px; margin: 0 auto; }

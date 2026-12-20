@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="WebFácil CUN: Plataforma interactiva de estudio, laboratorio en vivo y autoevaluación aleatoria sobre HTML5, CSS3 y JavaScript.">
-  <title>WebFácil CUN | Plataforma Interactiva de Desarrollo Web</title>
+  <meta name="description" content="WebFácil CUN: Guía práctica de estudio, laboratorio en vivo y evaluación aleatoria de HTML5, CSS3 y JavaScript.">
+  <title>WebFácil CUN | Guía Práctica de Desarrollo Web</title>
   <link rel="icon" type="image/svg+xml" href="imagenes/logo-webfacil.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Fondo animado tranquilo -->
+  <!-- Fondo animado cambiante + figuras geométricas suaves -->
   <div id="capa-fondo" class="capa-fondo" aria-hidden="true">
     <img id="fondo-animado-img" src="imagenes/fondo-ondas.svg" alt="">
+    <img src="imagenes/figuras-decorativas.svg" alt="" class="capa-figuras">
   </div>
 
-  <!-- Barra superior de progreso de lectura -->
+  <!-- Barra de progreso de lectura -->
   <div id="barra-progreso" class="barra-progreso" aria-hidden="true"></div>
 
   <!-- Encabezado interactivo -->
@@ -34,7 +35,7 @@
           <li><a href="#modulos" class="nav-link">Módulos</a></li>
           <li><a href="#laboratorio" class="nav-link">Laboratorio</a></li>
           <li><a href="#autoevaluacion" class="nav-link">Evaluación</a></li>
-          <li><a href="#faq" class="nav-link">Guía rápida</a></li>
+          <li><a href="#faq" class="nav-link">Apuntes</a></li>
           <li><a href="#autores" class="nav-link">Autores</a></li>
         </ul>
       </nav>
@@ -44,7 +45,7 @@
           <input type="search" id="buscador-rapido" placeholder="Buscar tema..." autocomplete="off" aria-label="Buscar temas">
           <ul id="resultados-busqueda" class="resultados-busqueda" hidden></ul>
         </div>
-        <button type="button" id="btn-fondo" class="btn-nav-accion" title="Cambiar fondo animado">Fondo: Ondas</button>
+        <button type="button" id="btn-fondo" class="btn-nav-accion" title="Cambiar fondo animado">Fondo: Auto</button>
         <a href="#modulos" class="badge-progreso-nav" title="Módulos completados">
           <span class="punto-vivo" aria-hidden="true"></span>
           <span id="texto-progreso-nav">0/3</span>
@@ -59,46 +60,50 @@
       <div class="contenedor grid-hero">
         <div class="hero-texto">
           <p class="etiqueta-tema">Ingeniería de Sistemas · Programación Web</p>
-          <h2>Domina HTML5, CSS3 y JavaScript en un entorno sereno e interactivo</h2>
+          <h2>Aprende HTML5, CSS3 y JavaScript con ejemplos claros y prácticos</h2>
           <p>
-            Aprende con módulos estructurados, tablas de referencia, ejemplos copiables y mini-retos.
-            Experimenta en el laboratorio en vivo y comprueba tus conocimientos con nuestro cuestionario aleatorio.
+            Reunimos en un solo lugar lo esencial para armar una página web desde cero: apuntes directos,
+            ejemplos de código listos para probar, un laboratorio visual y un cuestionario que cambia sus preguntas en cada intento.
           </p>
           <div class="acciones-hero">
-            <a href="#modulos" class="boton boton-primario">Explorar módulos</a>
-            <a href="#laboratorio" class="boton boton-secundario">Abrir laboratorio</a>
-            <a href="#autoevaluacion" class="boton boton-acento">Hacer evaluación</a>
+            <a href="#modulos" class="boton boton-primario">Ver módulos</a>
+            <a href="#laboratorio" class="boton boton-secundario">Probar laboratorio</a>
+            <a href="#autoevaluacion" class="boton boton-acento">Hacer cuestionario</a>
           </div>
           <div class="metricas-hero">
-            <div class="metrica"><strong>3</strong><span>Módulos completos</span></div>
-            <div class="metrica"><strong>15</strong><span>Preguntas aleatorias</span></div>
-            <div class="metrica"><strong>100%</strong><span>Práctico y responsivo</span></div>
+            <div class="metrica"><strong>3</strong><span>Módulos de clase</span></div>
+            <div class="metrica"><strong>15</strong><span>Preguntas en banco</span></div>
+            <div class="metrica"><strong>100%</strong><span>Adaptable a móvil</span></div>
           </div>
         </div>
         <div class="hero-imagen">
-          <img src="imagenes/hero-banner.png" alt="Entorno interactivo de desarrollo web con editor de código y vista previa">
+          <img src="imagenes/hero-banner.png" alt="Vista previa de editor de código y página web en modo oscuro">
         </div>
       </div>
     </section>
+
+    <div class="divisor-silueta" aria-hidden="true">
+      <img src="imagenes/silueta-divisor.svg" alt="">
+    </div>
 
     <!-- Módulos de Aprendizaje -->
     <section id="modulos" class="seccion-contenido">
       <div class="contenedor">
         <header class="cabecera-seccion">
-          <h2>Módulos de Aprendizaje Estructurados</h2>
-          <p>Explora las pestañas de cada columna, copia código real, resuelve los mini-retos y guarda tu progreso.</p>
+          <h2>Módulos de Estudio</h2>
+          <p>Cambia entre las pestañas de cada tarjeta para ver los apuntes, las etiquetas clave, el código y un reto corto.</p>
         </header>
 
         <div class="panel-progreso" aria-live="polite">
           <div class="progreso-texto">
-            <span>Progreso de aprendizaje guardado</span>
+            <span>Tu avance guardado en este navegador</span>
             <strong id="texto-progreso">0 de 3 módulos completados (0%)</strong>
           </div>
           <div class="pista-progreso"><div id="relleno-progreso" class="relleno-progreso"></div></div>
         </div>
 
         <div class="filtros-modulos" role="group" aria-label="Filtrar módulos por tecnología">
-          <button type="button" class="btn-filtro activo" data-filtro="todos">Todos los módulos</button>
+          <button type="button" class="btn-filtro activo" data-filtro="todos">Todos</button>
           <button type="button" class="btn-filtro" data-filtro="html">HTML5</button>
           <button type="button" class="btn-filtro" data-filtro="css">CSS3</button>
           <button type="button" class="btn-filtro" data-filtro="js">JavaScript</button>
@@ -116,39 +121,39 @@
                 </div>
                 <button type="button" class="btn-completar" data-modulo="html" aria-pressed="false">Marcar visto</button>
               </div>
-              <p class="resumen-modulo">Organiza el contenido con etiquetas que aportan significado real para navegadores, accesibilidad y SEO.</p>
+              <p class="resumen-modulo">Es la base de toda página. Define qué es un título, un menú, una imagen o un formulario para que el navegador lo entienda bien.</p>
 
               <div class="tabs-modulo" role="tablist">
-                <button type="button" class="tab-btn activo" data-tab="html-teoria" role="tab" aria-selected="true">Teoría</button>
+                <button type="button" class="tab-btn activo" data-tab="html-teoria" role="tab" aria-selected="true">Apuntes</button>
                 <button type="button" class="tab-btn" data-tab="html-guia" role="tab" aria-selected="false">Etiquetas</button>
                 <button type="button" class="tab-btn" data-tab="html-codigo" role="tab" aria-selected="false">Código</button>
                 <button type="button" class="tab-btn" data-tab="html-reto" role="tab" aria-selected="false">Reto</button>
               </div>
 
               <div id="html-teoria" class="panel-tab activo">
-                <h4>Pilares de HTML5 moderno</h4>
+                <h4>Lo que siempre debemos cuidar</h4>
                 <ul class="lista-detalle">
-                  <li><strong>Semántica clara:</strong> usa <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code> y <code>&lt;article&gt;</code> en lugar de abusar de <code>&lt;div&gt;</code>.</li>
-                  <li><strong>Jerarquía lógica:</strong> un solo <code>&lt;h1&gt;</code> principal seguido en orden por <code>&lt;h2&gt;</code> y <code>&lt;h3&gt;</code>.</li>
-                  <li><strong>Accesibilidad:</strong> atributos <code>alt</code> en imágenes y <code>&lt;label for="id"&gt;</code> en formularios.</li>
-                  <li><strong>Validación nativa:</strong> atributos <code>required</code>, <code>type="email"</code> y <code>minlength</code>.</li>
+                  <li><strong>Usar la etiqueta correcta:</strong> en vez de llenar todo de <code>&lt;div&gt;</code>, separar con <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code> y <code>&lt;footer&gt;</code>.</li>
+                  <li><strong>Orden de títulos:</strong> dejar un solo <code>&lt;h1&gt;</code> para el título principal y bajar en orden con <code>&lt;h2&gt;</code> y <code>&lt;h3&gt;</code>.</li>
+                  <li><strong>Textos de apoyo:</strong> poner siempre <code>alt</code> en las imágenes y conectar cada <code>&lt;label for="id"&gt;</code> con su campo.</li>
+                  <li><strong>Validación rápida:</strong> usar <code>required</code> y <code>type="email"</code> para evitar envíos vacíos.</li>
                 </ul>
               </div>
 
               <div id="html-guia" class="panel-tab" hidden>
-                <h4>Tabla rápida de etiquetas</h4>
+                <h4>Etiquetas que más se repiten</h4>
                 <div class="tabla-compacta">
-                  <div class="fila-guia"><code>&lt;header&gt; / &lt;nav&gt;</code><span>Cabecera y menú</span></div>
-                  <div class="fila-guia"><code>&lt;main&gt; / &lt;section&gt;</code><span>Contenido central</span></div>
-                  <div class="fila-guia"><code>&lt;article&gt;</code><span>Bloque independiente</span></div>
+                  <div class="fila-guia"><code>&lt;header&gt; / &lt;nav&gt;</code><span>Parte superior y menú</span></div>
+                  <div class="fila-guia"><code>&lt;main&gt; / &lt;section&gt;</code><span>Cuerpo y secciones</span></div>
+                  <div class="fila-guia"><code>&lt;article&gt;</code><span>Tarjeta o bloque propio</span></div>
                   <div class="fila-guia"><code>&lt;fieldset&gt; / &lt;legend&gt;</code><span>Agrupa formularios</span></div>
-                  <div class="fila-guia"><code>&lt;footer&gt;</code><span>Pie de página</span></div>
+                  <div class="fila-guia"><code>&lt;footer&gt;</code><span>Cierre de la página</span></div>
                 </div>
               </div>
 
               <div id="html-codigo" class="panel-tab" hidden>
                 <div class="cabecera-codigo">
-                  <span>Estructura accesible</span>
+                  <span>Formulario ordenado</span>
                   <button type="button" class="btn-copiar" data-copiar="code-html">Copiar</button>
                 </div>
                 <pre id="code-html" class="bloque-codigo"><code>&lt;section id="registro"&gt;
@@ -162,7 +167,7 @@
               </div>
 
               <div id="html-reto" class="panel-tab" hidden>
-                <h4>Mini-reto de verificación</h4>
+                <h4>Prueba rápida</h4>
                 <p class="enunciado-reto">¿Qué etiqueta debe envolver el contenido principal único de la página?</p>
                 <div class="opciones-reto" data-respuesta="main">
                   <button type="button" class="btn-opcion-reto" data-valor="div">&lt;div&gt;</button>
@@ -185,39 +190,39 @@
                 </div>
                 <button type="button" class="btn-completar" data-modulo="css" aria-pressed="false">Marcar visto</button>
               </div>
-              <p class="resumen-modulo">Controla colores, contraste, variables globales y la adaptación fluida a celulares, tabletas y escritorios.</p>
+              <p class="resumen-modulo">Se encarga de los colores, espacios, tamaños y de que la página no se descuadre al abrirla desde un celular.</p>
 
               <div class="tabs-modulo" role="tablist">
-                <button type="button" class="tab-btn activo" data-tab="css-teoria" role="tab" aria-selected="true">Teoría</button>
+                <button type="button" class="tab-btn activo" data-tab="css-teoria" role="tab" aria-selected="true">Apuntes</button>
                 <button type="button" class="tab-btn" data-tab="css-guia" role="tab" aria-selected="false">Propiedades</button>
                 <button type="button" class="tab-btn" data-tab="css-codigo" role="tab" aria-selected="false">Código</button>
                 <button type="button" class="tab-btn" data-tab="css-reto" role="tab" aria-selected="false">Reto</button>
               </div>
 
               <div id="css-teoria" class="panel-tab activo">
-                <h4>Fundamentos de maquetación moderna</h4>
+                <h4>Claves para que quede bien cuadrado</h4>
                 <ul class="lista-detalle">
-                  <li><strong>Modelo de caja:</strong> domina <code>padding</code>, <code>border</code>, <code>margin</code> y <code>box-sizing: border-box</code>.</li>
-                  <li><strong>Variables CSS:</strong> centraliza colores en <code>:root</code> para mantener consistencia visual.</li>
-                  <li><strong>Flexbox vs Grid:</strong> Flexbox alinea en una dirección; Grid arma cuadrículas de filas y columnas.</li>
-                  <li><strong>Media Queries:</strong> reorganiza columnas con <code>@media</code> en pantallas pequeñas.</li>
+                  <li><strong>Modelo de caja:</strong> poner <code>box-sizing: border-box</code> al inicio evita que el <code>padding</code> agrande las cajas de más.</li>
+                  <li><strong>Variables en <code>:root</code>:</strong> guardar los colores arriba permite cambiar toda la paleta editando una sola línea.</li>
+                  <li><strong>Flexbox y Grid:</strong> Flexbox sirve para alinear barras y botones; Grid es ideal para columnas de tarjetas.</li>
+                  <li><strong>Pantallas pequeñas:</strong> con <code>@media (max-width: 900px)</code> pasamos las 3 columnas a 1 sola en el teléfono.</li>
                 </ul>
               </div>
 
               <div id="css-guia" class="panel-tab" hidden>
-                <h4>Propiedades más usadas</h4>
+                <h4>Propiedades del día a día</h4>
                 <div class="tabla-compacta">
-                  <div class="fila-guia"><code>display: flex;</code><span>Alineación lineal</span></div>
-                  <div class="fila-guia"><code>display: grid;</code><span>Cuadrículas responsivas</span></div>
-                  <div class="fila-guia"><code>gap: 1.5rem;</code><span>Espacio entre elementos</span></div>
-                  <div class="fila-guia"><code>var(--color)</code><span>Reutiliza variables</span></div>
-                  <div class="fila-guia"><code>transition</code><span>Animaciones suaves</span></div>
+                  <div class="fila-guia"><code>display: flex;</code><span>Alinea en fila o columna</span></div>
+                  <div class="fila-guia"><code>display: grid;</code><span>Arma cuadrículas</span></div>
+                  <div class="fila-guia"><code>gap: 1.5rem;</code><span>Separa elementos sin lío</span></div>
+                  <div class="fila-guia"><code>var(--color)</code><span>Usa un color guardado</span></div>
+                  <div class="fila-guia"><code>transition</code><span>Suaviza los cambios</span></div>
                 </div>
               </div>
 
               <div id="css-codigo" class="panel-tab" hidden>
                 <div class="cabecera-codigo">
-                  <span>Cuadrícula responsiva</span>
+                  <span>Cuadrícula adaptable</span>
                   <button type="button" class="btn-copiar" data-copiar="code-css">Copiar</button>
                 </div>
                 <pre id="code-css" class="bloque-codigo"><code>:root { --acento: #38bdf8; }
@@ -232,7 +237,7 @@
               </div>
 
               <div id="css-reto" class="panel-tab" hidden>
-                <h4>Mini-reto de verificación</h4>
+                <h4>Prueba rápida</h4>
                 <p class="enunciado-reto">¿Qué propiedad separa de forma limpia las columnas de un contenedor Grid o Flex?</p>
                 <div class="opciones-reto" data-respuesta="gap">
                   <button type="button" class="btn-opcion-reto" data-valor="gap">gap</button>
@@ -255,39 +260,39 @@
                 </div>
                 <button type="button" class="btn-completar" data-modulo="js" aria-pressed="false">Marcar visto</button>
               </div>
-              <p class="resumen-modulo">Agrega comportamiento dinámico: responde a eventos, valida formularios, filtra contenido y guarda datos.</p>
+              <p class="resumen-modulo">Es lo que hace que la página responda: clics, filtros, validaciones de formularios y datos que no se pierden al recargar.</p>
 
               <div class="tabs-modulo" role="tablist">
-                <button type="button" class="tab-btn activo" data-tab="js-teoria" role="tab" aria-selected="true">Teoría</button>
+                <button type="button" class="tab-btn activo" data-tab="js-teoria" role="tab" aria-selected="true">Apuntes</button>
                 <button type="button" class="tab-btn" data-tab="js-guia" role="tab" aria-selected="false">Métodos</button>
                 <button type="button" class="tab-btn" data-tab="js-codigo" role="tab" aria-selected="false">Código</button>
                 <button type="button" class="tab-btn" data-tab="js-reto" role="tab" aria-selected="false">Reto</button>
               </div>
 
               <div id="js-teoria" class="panel-tab activo">
-                <h4>Cómo funciona la interactividad</h4>
+                <h4>Cómo conectarlo con el HTML</h4>
                 <ul class="lista-detalle">
-                  <li><strong>Árbol del DOM:</strong> el navegador convierte el HTML en objetos manipulables desde <code>document</code>.</li>
-                  <li><strong>Eventos limpios:</strong> usa <code>addEventListener()</code> en <code>script.js</code> en lugar de atributos en línea.</li>
-                  <li><strong>Validación:</strong> intercepta envíos con <code>evento.preventDefault()</code> sin recargar la página.</li>
-                  <li><strong>Persistencia:</strong> <code>localStorage</code> guarda el progreso del estudiante en el navegador.</li>
+                  <li><strong>Leer el DOM:</strong> con <code>getElementById</code> o <code>querySelectorAll</code> ubicamos cualquier botón o texto de la página.</li>
+                  <li><strong>Escuchar clics:</strong> usamos <code>addEventListener</code> en <code>script.js</code> para no ensuciar el HTML con código mezclado.</li>
+                  <li><strong>Evitar recargas:</strong> en formularios siempre va <code>evento.preventDefault()</code> para calificar sin perder la pantalla.</li>
+                  <li><strong>Guardar avance:</strong> con <code>localStorage</code> recordamos qué módulos marcó el usuario.</li>
                 </ul>
               </div>
 
               <div id="js-guia" class="panel-tab" hidden>
-                <h4>Métodos esenciales del DOM</h4>
+                <h4>Funciones más útiles</h4>
                 <div class="tabla-compacta">
-                  <div class="fila-guia"><code>querySelectorAll()</code><span>Selecciona múltiples nodos</span></div>
-                  <div class="fila-guia"><code>addEventListener()</code><span>Escucha clics o envíos</span></div>
-                  <div class="fila-guia"><code>classList.toggle()</code><span>Alterna clases CSS</span></div>
+                  <div class="fila-guia"><code>querySelectorAll()</code><span>Toma varios elementos</span></div>
+                  <div class="fila-guia"><code>addEventListener()</code><span>Detecta clics o envíos</span></div>
+                  <div class="fila-guia"><code>classList.toggle()</code><span>Pone o quita una clase</span></div>
                   <div class="fila-guia"><code>textContent</code><span>Cambia texto seguro</span></div>
-                  <div class="fila-guia"><code>localStorage</code><span>Guarda datos locales</span></div>
+                  <div class="fila-guia"><code>localStorage</code><span>Guarda en el navegador</span></div>
                 </div>
               </div>
 
               <div id="js-codigo" class="panel-tab" hidden>
                 <div class="cabecera-codigo">
-                  <span>Evento y cambio de clase</span>
+                  <span>Botón interactivo</span>
                   <button type="button" class="btn-copiar" data-copiar="code-js">Copiar</button>
                 </div>
                 <pre id="code-js" class="bloque-codigo"><code>const boton = document.getElementById("btn");
@@ -299,7 +304,7 @@ boton.addEventListener("click", () => {
               </div>
 
               <div id="js-reto" class="panel-tab" hidden>
-                <h4>Mini-reto de verificación</h4>
+                <h4>Prueba rápida</h4>
                 <p class="enunciado-reto">¿Qué método evita que un formulario recargue la página al presionar Enviar?</p>
                 <div class="opciones-reto" data-respuesta="preventDefault">
                   <button type="button" class="btn-opcion-reto" data-valor="preventDefault">preventDefault()</button>
@@ -318,17 +323,17 @@ boton.addEventListener("click", () => {
     <section id="laboratorio" class="seccion-contenido fondo-alterno">
       <div class="contenedor">
         <header class="cabecera-seccion">
-          <h2>Laboratorio Interactivo en Vivo</h2>
-          <p>Modifica propiedades reales de CSS Flexbox y del DOM para ver el resultado al instante.</p>
+          <h2>Laboratorio en Vivo</h2>
+          <p>Cambia las opciones de la izquierda para ver cómo Flexbox y JavaScript actualizan las cajas al instante.</p>
         </header>
 
         <div class="banner-seccion">
-          <img src="imagenes/banner-laboratorio.png" alt="Banner del Laboratorio Interactivo CSS y DOM">
+          <img src="imagenes/banner-laboratorio.png" alt="Banner del Laboratorio CSS y DOM">
         </div>
 
         <div class="grid-laboratorio">
           <div class="controles-lab">
-            <h3>Controles de demostración</h3>
+            <h3>Controles de prueba</h3>
             <div class="grupo-control-lab">
               <label for="lab-justify">1. Alineación horizontal (<code>justify-content</code>):</label>
               <select id="lab-justify">
@@ -344,11 +349,11 @@ boton.addEventListener("click", () => {
               <input type="range" id="lab-radio" min="0" max="40" value="12">
             </div>
             <div class="grupo-control-lab">
-              <label for="lab-texto">3. Texto dinámico (<code>textContent</code>):</label>
+              <label for="lab-texto">3. Texto en vivo (<code>textContent</code>):</label>
               <input type="text" id="lab-texto" value="Bloque Web" maxlength="18">
             </div>
             <div class="codigo-lab-vivo">
-              <span>CSS aplicado en vivo:</span>
+              <span>CSS aplicado ahora:</span>
               <code id="lab-css-salida">display: flex; justify-content: center; border-radius: 12px;</code>
             </div>
           </div>
@@ -369,24 +374,24 @@ boton.addEventListener("click", () => {
       <div class="contenedor contenedor-estrecho">
         <header class="cabecera-seccion">
           <h2>Autoevaluación Aleatoria</h2>
-          <p>Cada vez que entras o reinicias se seleccionan 4 preguntas al azar de nuestro banco de 15 preguntas.</p>
+          <p>Cada vez que entras o pulsas el botón de nuevas preguntas salen 4 preguntas distintas de nuestro banco de 15.</p>
         </header>
 
         <div class="banner-seccion">
-          <img src="imagenes/banner-evaluacion.png" alt="Banner de Evaluación Aleatoria Interactiva">
+          <img src="imagenes/banner-evaluacion.png" alt="Banner de Evaluación Aleatoria">
         </div>
 
         <form id="form-evaluacion" class="formulario-evaluacion" novalidate>
           <fieldset class="grupo-campos">
-            <legend>1. Identificación del estudiante</legend>
+            <legend>1. Datos del estudiante</legend>
             <div class="campo">
               <label for="nombre-estudiante">Nombre completo:</label>
-              <input type="text" id="nombre-estudiante" name="nombre" placeholder="Ejemplo: Kevin Villegas" required minlength="3">
+              <input type="text" id="nombre-estudiante" name="nombre" placeholder="Ejemplo: Kevin Angel Villegas Valencia" required minlength="3">
             </div>
           </fieldset>
 
           <fieldset class="grupo-campos">
-            <legend>2. Cuestionario aleatorio (4 preguntas)</legend>
+            <legend>2. Preguntas aleatorias (4 por intento)</legend>
             <div id="contenedor-preguntas"></div>
           </fieldset>
 
@@ -400,56 +405,57 @@ boton.addEventListener("click", () => {
       </div>
     </section>
 
-    <!-- Guía Rápida / Preguntas Frecuentes (Acordeón interactivo) -->
+    <!-- Apuntes rápidos / Preguntas frecuentes -->
     <section id="faq" class="seccion-contenido fondo-alterno">
       <div class="contenedor contenedor-estrecho">
         <header class="cabecera-seccion">
-          <h2>Guía Rápida y Preguntas Clave</h2>
-          <p>Haz clic en cada pregunta para desplegar consejos prácticos de desarrollo front-end.</p>
+          <h2>Apuntes Rápidos de Clase</h2>
+          <p>Haz clic en cada pregunta para revisar consejos cortos antes de entregar un proyecto.</p>
         </header>
+
+        <div class="banner-seccion">
+          <img src="imagenes/banner-guia.png" alt="Banner de apuntes rápidos de clase">
+        </div>
 
         <div class="acordeon-faq">
           <details class="item-faq" open>
             <summary>¿Por qué separar HTML, CSS y JavaScript en archivos distintos?</summary>
-            <p>Separar estructura (<code>index.html</code>), estilos (<code>styles.css</code>) y lógica (<code>script.js</code>) facilita el mantenimiento en equipo, mejora la velocidad de carga por caché del navegador y evita errores mezclados.</p>
+            <p>Porque así el código queda ordenado: si algo se ve mal vas directo a <code>styles.css</code>, si falla un botón revisas <code>script.js</code> y si falta un texto editas <code>index.html</code> sin dañar lo demás.</p>
           </details>
           <details class="item-faq">
-            <summary>¿Cuándo conviene usar Flexbox y cuándo CSS Grid?</summary>
-            <p>Usa <strong>Flexbox</strong> para alinear elementos en una sola fila o columna (como barras de navegación o botones). Usa <strong>CSS Grid</strong> cuando necesitas controlar filas y columnas simultáneamente (como la cuadrícula de módulos).</p>
+            <summary>¿Cuándo usar Flexbox y cuándo usar CSS Grid?</summary>
+            <p>Usa <strong>Flexbox</strong> cuando solo necesitas acomodar elementos en una línea (como el menú de arriba o una fila de botones). Usa <strong>CSS Grid</strong> cuando armas tarjetas en varias columnas y filas.</p>
           </details>
           <details class="item-faq">
-            <summary>¿Cómo validar que el código cumple estándares antes de publicar?</summary>
-            <p>Revisa tu HTML en el <em>W3C Markup Validation Service</em>, verifica la consola del navegador (<code>F12</code>) para confirmar cero errores de JavaScript y prueba el diseño en distintos anchos de pantalla.</p>
+            <summary>¿Qué revisar antes de subir la página a GitHub y Cloudflare?</summary>
+            <p>Probar primero con <em>Go Live</em>, abrir la consola con <code>F12</code> para confirmar que no haya errores en rojo y verificar que todas las imágenes estén dentro de la carpeta <code>imagenes/</code>.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Autores (3 integrantes) -->
+    <!-- Autores (3 integrantes exactos, sin textos debajo de los nombres) -->
     <section id="autores" class="seccion-contenido">
       <div class="contenedor">
         <header class="cabecera-seccion">
-          <h2>Equipo de Desarrollo</h2>
+          <h2>Autores del Proyecto</h2>
           <p>Estudiantes de Ingeniería de Sistemas — CUN Digital.</p>
         </header>
 
         <div class="grid-autores">
           <article class="tarjeta-autor">
-            <img src="imagenes/avatar-kevin.png" alt="Avatar Kevin Villegas" class="avatar-img" width="84" height="84">
-            <h3>Kevin Villegas</h3>
-            <p class="rol-autor">Líder y Arquitectura Web</p>
+            <img src="imagenes/avatar-kevin.png" alt="Avatar Kevin Angel Villegas Valencia" class="avatar-img" width="84" height="84">
+            <h3>Kevin Angel Villegas Valencia</h3>
           </article>
 
           <article class="tarjeta-autor">
             <img src="imagenes/avatar-carlos.png" alt="Avatar Carlos Mario Aguirre" class="avatar-img" width="84" height="84">
             <h3>Carlos Mario Aguirre</h3>
-            <p class="rol-autor">Diseño y Estilos (CSS3)</p>
           </article>
 
           <article class="tarjeta-autor">
             <img src="imagenes/avatar-giselle.png" alt="Avatar Giselle Paola Fonseca Suarez" class="avatar-img" width="84" height="84">
             <h3>Giselle Paola Fonseca Suarez</h3>
-            <p class="rol-autor">Estructura, Lógica y Pruebas (HTML5 / JS)</p>
           </article>
         </div>
       </div>
@@ -459,13 +465,13 @@ boton.addEventListener("click", () => {
     <section id="recursos" class="seccion-contenido fondo-alterno">
       <div class="contenedor">
         <header class="cabecera-seccion">
-          <h2>Recursos Oficiales Recomendados</h2>
-          <p>Documentación de referencia para profundizar en estándares web modernos.</p>
+          <h2>Enlaces de Consulta</h2>
+          <p>Documentación oficial recomendada para seguir practicando.</p>
         </header>
         <ul class="lista-recursos">
-          <li><a href="https://developer.mozilla.org/es/docs/Learn" target="_blank" rel="noopener noreferrer">MDN Web Docs — Aprende desarrollo web (HTML, CSS y JS)</a></li>
-          <li><a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C Markup Validation Service — Validador oficial de HTML5</a></li>
-          <li><a href="https://www.w3schools.com/js/" target="_blank" rel="noopener noreferrer">W3Schools — Referencia interactiva de JavaScript</a></li>
+          <li><a href="https://developer.mozilla.org/es/docs/Learn" target="_blank" rel="noopener noreferrer">MDN Web Docs — Guía de desarrollo web (HTML, CSS y JS)</a></li>
+          <li><a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C Markup Validation Service — Validador de HTML5</a></li>
+          <li><a href="https://www.w3schools.com/js/" target="_blank" rel="noopener noreferrer">W3Schools — Ejemplos prácticos de JavaScript</a></li>
         </ul>
       </div>
     </section>
