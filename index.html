@@ -9,34 +9,47 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Barra de progreso de lectura -->
+  <div id="capa-fondo" class="capa-fondo" aria-hidden="true">
+    <img id="fondo-animado-img" src="imagenes/fondo-ondas.svg" alt="">
+  </div>
   <div id="barra-progreso" class="barra-progreso" aria-hidden="true"></div>
 
-  <!-- Encabezado principal y navegación -->
   <header class="encabezado">
     <div class="contenedor barra-superior">
       <a href="#inicio" class="marca">
-        <img src="imagenes/logo-webfacil.svg" alt="Logo WebFácil" class="logo-marca" width="40" height="40">
+        <img src="imagenes/logo-webfacil.svg" alt="Logo WebFácil" class="logo-marca" width="38" height="38">
         <div>
           <span class="insignia">CUN Digital</span>
           <h1>WebFácil</h1>
         </div>
       </a>
+
       <nav aria-label="Navegación principal">
         <ul class="menu-navegacion">
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#modulos">Módulos</a></li>
-          <li><a href="#laboratorio">Laboratorio</a></li>
-          <li><a href="#autoevaluacion">Evaluación</a></li>
-          <li><a href="#autores">Autores</a></li>
-          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#inicio" class="nav-link activo">Inicio</a></li>
+          <li><a href="#modulos" class="nav-link">Módulos</a></li>
+          <li><a href="#laboratorio" class="nav-link">Laboratorio</a></li>
+          <li><a href="#autoevaluacion" class="nav-link">Evaluación</a></li>
+          <li><a href="#autores" class="nav-link">Autores</a></li>
+          <li><a href="#recursos" class="nav-link">Recursos</a></li>
         </ul>
       </nav>
+
+      <div class="herramientas-nav">
+        <div class="buscador-nav">
+          <input type="search" id="buscador-rapido" placeholder="Buscar tema..." autocomplete="off" aria-label="Buscar temas">
+          <ul id="resultados-busqueda" class="resultados-busqueda" hidden></ul>
+        </div>
+        <button type="button" id="btn-fondo" class="btn-nav-accion" title="Cambiar fondo animado">Fondo: Ondas</button>
+        <a href="#modulos" class="badge-progreso-nav" title="Módulos completados">
+          <span class="punto-vivo" aria-hidden="true"></span>
+          <span id="texto-progreso-nav">0/3</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Sección Hero -->
     <section id="inicio" class="seccion-hero">
       <div class="contenedor grid-hero">
         <div class="hero-texto">
@@ -44,8 +57,7 @@
           <h2>Domina HTML5, CSS3 y JavaScript de forma interactiva</h2>
           <p>
             Explora módulos estructurados con teoría, guías rápidas, ejemplos copiables y mini-retos.
-            Experimenta en el laboratorio en vivo y valida tu aprendizaje con un cuestionario aleatorio
-            calificado al instante.
+            Experimenta en el laboratorio en vivo y valida tu aprendizaje con un cuestionario aleatorio calificado al instante.
           </p>
           <div class="acciones-hero">
             <a href="#modulos" class="boton boton-primario">Explorar módulos</a>
@@ -53,27 +65,17 @@
             <a href="#autoevaluacion" class="boton boton-acento">Hacer evaluación</a>
           </div>
           <div class="metricas-hero">
-            <div class="metrica">
-              <strong>3</strong>
-              <span>Módulos completos</span>
-            </div>
-            <div class="metrica">
-              <strong>15</strong>
-              <span>Preguntas aleatorias</span>
-            </div>
-            <div class="metrica">
-              <strong>100%</strong>
-              <span>Práctico y responsivo</span>
-            </div>
+            <div class="metrica"><strong>3</strong><span>Módulos completos</span></div>
+            <div class="metrica"><strong>12</strong><span>Preguntas aleatorias</span></div>
+            <div class="metrica"><strong>100%</strong><span>Práctico y responsivo</span></div>
           </div>
         </div>
         <div class="hero-imagen">
-          <img src="imagenes/ilustracion-web.svg" alt="Ilustración vectorial del entorno de desarrollo web con editor de código y vista previa modular">
+          <img src="imagenes/hero-banner.png" alt="Entorno interactivo de desarrollo web con editor de código y vista previa">
         </div>
       </div>
     </section>
 
-    <!-- Sección de Módulos de Aprendizaje Ampliados -->
     <section id="modulos" class="seccion-contenido">
       <div class="contenedor">
         <header class="cabecera-seccion">
@@ -81,18 +83,14 @@
           <p>Navega por las pestañas de cada columna, copia ejemplos reales, resuelve el mini-reto y registra tu avance.</p>
         </header>
 
-        <!-- Barra de progreso de estudio con persistencia -->
         <div class="panel-progreso" aria-live="polite">
           <div class="progreso-texto">
             <span>Progreso de aprendizaje guardado</span>
             <strong id="texto-progreso">0 de 3 módulos completados (0%)</strong>
           </div>
-          <div class="pista-progreso">
-            <div id="relleno-progreso" class="relleno-progreso"></div>
-          </div>
+          <div class="pista-progreso"><div id="relleno-progreso" class="relleno-progreso"></div></div>
         </div>
 
-        <!-- Filtros por tecnología -->
         <div class="filtros-modulos" role="group" aria-label="Filtrar módulos por tecnología">
           <button type="button" class="btn-filtro activo" data-filtro="todos">Todos los módulos</button>
           <button type="button" class="btn-filtro" data-filtro="html">HTML5</button>
@@ -100,10 +98,8 @@
           <button type="button" class="btn-filtro" data-filtro="js">JavaScript</button>
         </div>
 
-        <!-- Cuadrícula de 3 columnas enriquecidas -->
         <div class="grid-modulos">
-
-          <!-- ================= MÓDULO 1: HTML5 ================= -->
+          <!-- MÓDULO 1: HTML5 -->
           <article class="tarjeta-modulo" data-categoria="html">
             <div class="cabecera-tarjeta">
               <div class="titulo-con-icono">
@@ -113,47 +109,38 @@
                   <h3>HTML5 Semántico</h3>
                 </div>
               </div>
-              <button type="button" class="btn-completar" data-modulo="html" aria-pressed="false">
-                Marcar visto
-              </button>
+              <button type="button" class="btn-completar" data-modulo="html" aria-pressed="false">Marcar visto</button>
             </div>
+            <p class="resumen-modulo">Construye la arquitectura del documento web usando etiquetas con significado real para navegadores, accesibilidad y SEO.</p>
 
-            <p class="resumen-modulo">
-              Construye la arquitectura del documento web usando etiquetas con significado real para navegadores, accesibilidad y SEO.
-            </p>
-
-            <!-- Pestañas interactivas del módulo -->
-            <div class="tabs-modulo" role="tablist" aria-label="Secciones del módulo HTML5">
+            <div class="tabs-modulo" role="tablist">
               <button type="button" class="tab-btn activo" data-tab="html-teoria" role="tab" aria-selected="true">Teoría</button>
               <button type="button" class="tab-btn" data-tab="html-guia" role="tab" aria-selected="false">Etiquetas</button>
               <button type="button" class="tab-btn" data-tab="html-codigo" role="tab" aria-selected="false">Código</button>
               <button type="button" class="tab-btn" data-tab="html-reto" role="tab" aria-selected="false">Reto</button>
             </div>
 
-            <!-- Panel 1: Teoría -->
             <div id="html-teoria" class="panel-tab activo">
               <h4>Pilares de HTML5 moderno</h4>
               <ul class="lista-detalle">
-                <li><strong>Semántica clara:</strong> reemplaza contenedores genéricos por etiquetas que describen su rol (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>).</li>
-                <li><strong>Jerarquía lógica:</strong> un solo <code>&lt;h1&gt;</code> por página seguido en orden por <code>&lt;h2&gt;</code> y <code>&lt;h3&gt;</code>.</li>
-                <li><strong>Accesibilidad (A11y):</strong> atributos <code>alt</code> en imágenes, <code>lang="es"</code> en <code>&lt;html&gt;</code> y <code>label</code> vinculado con <code>for</code>.</li>
-                <li><strong>Formularios nativos:</strong> validación directa con <code>required</code>, <code>type="email"</code> y <code>minlength</code>.</li>
+                <li><strong>Semántica clara:</strong> usa <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code> y <code>&lt;article&gt;</code> en lugar de abusar de <code>&lt;div&gt;</code>.</li>
+                <li><strong>Jerarquía lógica:</strong> un solo <code>&lt;h1&gt;</code> principal seguido en orden por <code>&lt;h2&gt;</code> y <code>&lt;h3&gt;</code>.</li>
+                <li><strong>Accesibilidad:</strong> atributos <code>alt</code> en imágenes y <code>&lt;label for="id"&gt;</code> en formularios.</li>
+                <li><strong>Validación nativa:</strong> atributos <code>required</code>, <code>type="email"</code> y <code>minlength</code>.</li>
               </ul>
             </div>
 
-            <!-- Panel 2: Guía de etiquetas -->
             <div id="html-guia" class="panel-tab" hidden>
-              <h4>Tabla rápida de etiquetas clave</h4>
+              <h4>Tabla rápida de etiquetas</h4>
               <div class="tabla-compacta">
-                <div class="fila-guia"><code>&lt;header&gt; / &lt;nav&gt;</code><span>Cabecera y menú principal</span></div>
-                <div class="fila-guia"><code>&lt;main&gt; / &lt;section&gt;</code><span>Contenido central y bloques</span></div>
-                <div class="fila-guia"><code>&lt;article&gt;</code><span>Contenido independiente (tarjeta)</span></div>
-                <div class="fila-guia"><code>&lt;fieldset&gt; / &lt;legend&gt;</code><span>Agrupa campos de formulario</span></div>
-                <div class="fila-guia"><code>&lt;footer&gt;</code><span>Pie de página y créditos</span></div>
+                <div class="fila-guia"><code>&lt;header&gt; / &lt;nav&gt;</code><span>Cabecera y menú</span></div>
+                <div class="fila-guia"><code>&lt;main&gt; / &lt;section&gt;</code><span>Contenido central</span></div>
+                <div class="fila-guia"><code>&lt;article&gt;</code><span>Bloque independiente</span></div>
+                <div class="fila-guia"><code>&lt;fieldset&gt; / &lt;legend&gt;</code><span>Agrupa formularios</span></div>
+                <div class="fila-guia"><code>&lt;footer&gt;</code><span>Pie de página</span></div>
               </div>
             </div>
 
-            <!-- Panel 3: Código -->
             <div id="html-codigo" class="panel-tab" hidden>
               <div class="cabecera-codigo">
                 <span>Estructura accesible</span>
@@ -169,7 +156,6 @@
 &lt;/section&gt;</code></pre>
             </div>
 
-            <!-- Panel 4: Mini-Reto interactivo -->
             <div id="html-reto" class="panel-tab" hidden>
               <h4>Mini-reto de verificación</h4>
               <p class="enunciado-reto">¿Qué etiqueta debe envolver el contenido principal único de la página?</p>
@@ -182,7 +168,7 @@
             </div>
           </article>
 
-          <!-- ================= MÓDULO 2: CSS3 ================= -->
+          <!-- MÓDULO 2: CSS3 -->
           <article class="tarjeta-modulo" data-categoria="css">
             <div class="cabecera-tarjeta">
               <div class="titulo-con-icono">
@@ -192,55 +178,44 @@
                   <h3>CSS3 y Diseño Adaptable</h3>
                 </div>
               </div>
-              <button type="button" class="btn-completar" data-modulo="css" aria-pressed="false">
-                Marcar visto
-              </button>
+              <button type="button" class="btn-completar" data-modulo="css" aria-pressed="false">Marcar visto</button>
             </div>
+            <p class="resumen-modulo">Controla la estética, el contraste, las variables de color y la adaptación fluida a celulares, tabletas y escritorios.</p>
 
-            <p class="resumen-modulo">
-              Controla la estética, el contraste, las variables de color y la adaptación fluida a celulares, tabletas y pantallas grandes.
-            </p>
-
-            <!-- Pestañas interactivas del módulo -->
-            <div class="tabs-modulo" role="tablist" aria-label="Secciones del módulo CSS3">
+            <div class="tabs-modulo" role="tablist">
               <button type="button" class="tab-btn activo" data-tab="css-teoria" role="tab" aria-selected="true">Teoría</button>
               <button type="button" class="tab-btn" data-tab="css-guia" role="tab" aria-selected="false">Propiedades</button>
               <button type="button" class="tab-btn" data-tab="css-codigo" role="tab" aria-selected="false">Código</button>
               <button type="button" class="tab-btn" data-tab="css-reto" role="tab" aria-selected="false">Reto</button>
             </div>
 
-            <!-- Panel 1: Teoría -->
             <div id="css-teoria" class="panel-tab activo">
               <h4>Fundamentos de maquetación moderna</h4>
               <ul class="lista-detalle">
-                <li><strong>Modelo de caja:</strong> entiende <code>content</code>, <code>padding</code>, <code>border</code> y <code>margin</code> con <code>box-sizing: border-box</code>.</li>
-                <li><strong>Variables CSS:</strong> centraliza colores y espaciados en <code>:root</code> para mantener consistencia visual.</li>
-                <li><strong>Flexbox vs Grid:</strong> Flexbox alinea en una dirección (menús/botones); Grid arma cuadrículas de filas y columnas.</li>
-                <li><strong>Media Queries:</strong> reorganiza columnas con <code>@media (max-width: 900px)</code> en móviles.</li>
+                <li><strong>Modelo de caja:</strong> domina <code>padding</code>, <code>border</code>, <code>margin</code> y <code>box-sizing: border-box</code>.</li>
+                <li><strong>Variables CSS:</strong> centraliza colores en <code>:root</code> para mantener consistencia visual.</li>
+                <li><strong>Flexbox vs Grid:</strong> Flexbox alinea en una dirección; Grid arma cuadrículas de filas y columnas.</li>
+                <li><strong>Media Queries:</strong> reorganiza columnas con <code>@media</code> en pantallas pequeñas.</li>
               </ul>
             </div>
 
-            <!-- Panel 2: Propiedades clave -->
             <div id="css-guia" class="panel-tab" hidden>
-              <h4>Propiedades más usadas en proyectos</h4>
+              <h4>Propiedades más usadas</h4>
               <div class="tabla-compacta">
-                <div class="fila-guia"><code>display: flex;</code><span>Alineación horizontal o vertical</span></div>
+                <div class="fila-guia"><code>display: flex;</code><span>Alineación lineal</span></div>
                 <div class="fila-guia"><code>display: grid;</code><span>Cuadrículas responsivas</span></div>
-                <div class="fila-guia"><code>gap: 1.5rem;</code><span>Espacio limpio entre elementos</span></div>
-                <div class="fila-guia"><code>var(--color)</code><span>Reutiliza variables de :root</span></div>
-                <div class="fila-guia"><code>transition</code><span>Animaciones suaves al pasar mouse</span></div>
+                <div class="fila-guia"><code>gap: 1.5rem;</code><span>Espacio entre elementos</span></div>
+                <div class="fila-guia"><code>var(--color)</code><span>Reutiliza variables</span></div>
+                <div class="fila-guia"><code>transition</code><span>Animaciones suaves</span></div>
               </div>
             </div>
 
-            <!-- Panel 3: Código -->
             <div id="css-codigo" class="panel-tab" hidden>
               <div class="cabecera-codigo">
                 <span>Cuadrícula responsiva</span>
                 <button type="button" class="btn-copiar" data-copiar="code-css">Copiar</button>
               </div>
-              <pre id="code-css" class="bloque-codigo"><code>:root {
-  --acento: #38bdf8;
-}
+              <pre id="code-css" class="bloque-codigo"><code>:root { --acento: #38bdf8; }
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -251,7 +226,6 @@
 }</code></pre>
             </div>
 
-            <!-- Panel 4: Mini-Reto interactivo -->
             <div id="css-reto" class="panel-tab" hidden>
               <h4>Mini-reto de verificación</h4>
               <p class="enunciado-reto">¿Qué propiedad separa de forma limpia las columnas de un contenedor Grid o Flex?</p>
@@ -264,7 +238,7 @@
             </div>
           </article>
 
-          <!-- ================= MÓDULO 3: JAVASCRIPT ================= -->
+          <!-- MÓDULO 3: JAVASCRIPT -->
           <article class="tarjeta-modulo" data-categoria="js">
             <div class="cabecera-tarjeta">
               <div class="titulo-con-icono">
@@ -274,47 +248,38 @@
                   <h3>JavaScript y el DOM</h3>
                 </div>
               </div>
-              <button type="button" class="btn-completar" data-modulo="js" aria-pressed="false">
-                Marcar visto
-              </button>
+              <button type="button" class="btn-completar" data-modulo="js" aria-pressed="false">Marcar visto</button>
             </div>
+            <p class="resumen-modulo">Agrega comportamiento dinámico: responde a eventos del usuario, valida formularios, filtra contenido y guarda datos locales.</p>
 
-            <p class="resumen-modulo">
-              Agrega comportamiento dinámico: responde a eventos del usuario, valida formularios, filtra contenido y guarda datos locales.
-            </p>
-
-            <!-- Pestañas interactivas del módulo -->
-            <div class="tabs-modulo" role="tablist" aria-label="Secciones del módulo JavaScript">
+            <div class="tabs-modulo" role="tablist">
               <button type="button" class="tab-btn activo" data-tab="js-teoria" role="tab" aria-selected="true">Teoría</button>
               <button type="button" class="tab-btn" data-tab="js-guia" role="tab" aria-selected="false">Métodos</button>
               <button type="button" class="tab-btn" data-tab="js-codigo" role="tab" aria-selected="false">Código</button>
               <button type="button" class="tab-btn" data-tab="js-reto" role="tab" aria-selected="false">Reto</button>
             </div>
 
-            <!-- Panel 1: Teoría -->
             <div id="js-teoria" class="panel-tab activo">
-              <h4>Cómo funciona la interactividad web</h4>
+              <h4>Cómo funciona la interactividad</h4>
               <ul class="lista-detalle">
                 <li><strong>Árbol del DOM:</strong> el navegador convierte el HTML en objetos manipulables desde <code>document</code>.</li>
-                <li><strong>Eventos sin código en línea:</strong> usa <code>addEventListener()</code> en <code>script.js</code> para mantener el HTML limpio.</li>
-                <li><strong>Validación en tiempo real:</strong> intercepta formularios con <code>evento.preventDefault()</code> y muestra retroalimentación clara.</li>
-                <li><strong>Persistencia local:</strong> <code>localStorage</code> guarda el progreso del usuario sin necesidad de servidor.</li>
+                <li><strong>Eventos limpios:</strong> usa <code>addEventListener()</code> en <code>script.js</code> en lugar de atributos en línea.</li>
+                <li><strong>Validación:</strong> intercepta envíos con <code>evento.preventDefault()</code> sin recargar la página.</li>
+                <li><strong>Persistencia:</strong> <code>localStorage</code> guarda el progreso del estudiante en el navegador.</li>
               </ul>
             </div>
 
-            <!-- Panel 2: Métodos clave -->
             <div id="js-guia" class="panel-tab" hidden>
               <h4>Métodos esenciales del DOM</h4>
               <div class="tabla-compacta">
-                <div class="fila-guia"><code>querySelectorAll()</code><span>Selecciona múltiples nodos CSS</span></div>
-                <div class="fila-guia"><code>addEventListener()</code><span>Escucha clics, envíos o scroll</span></div>
-                <div class="fila-guia"><code>classList.toggle()</code><span>Activa o desactiva una clase</span></div>
-                <div class="fila-guia"><code>textContent</code><span>Actualiza texto de forma segura</span></div>
-                <div class="fila-guia"><code>localStorage</code><span>Guarda datos en el navegador</span></div>
+                <div class="fila-guia"><code>querySelectorAll()</code><span>Selecciona múltiples nodos</span></div>
+                <div class="fila-guia"><code>addEventListener()</code><span>Escucha clics o envíos</span></div>
+                <div class="fila-guia"><code>classList.toggle()</code><span>Alterna clases CSS</span></div>
+                <div class="fila-guia"><code>textContent</code><span>Cambia texto seguro</span></div>
+                <div class="fila-guia"><code>localStorage</code><span>Guarda datos locales</span></div>
               </div>
             </div>
 
-            <!-- Panel 3: Código -->
             <div id="js-codigo" class="panel-tab" hidden>
               <div class="cabecera-codigo">
                 <span>Evento y cambio de clase</span>
@@ -328,7 +293,6 @@ boton.addEventListener("click", () => {
 });</code></pre>
             </div>
 
-            <!-- Panel 4: Mini-Reto interactivo -->
             <div id="js-reto" class="panel-tab" hidden>
               <h4>Mini-reto de verificación</h4>
               <p class="enunciado-reto">¿Qué método evita que un formulario recargue la página al presionar Enviar?</p>
@@ -340,18 +304,20 @@ boton.addEventListener("click", () => {
               <p class="feedback-reto" aria-live="polite"></p>
             </div>
           </article>
-
         </div>
       </div>
     </section>
 
-    <!-- Sección Nueva: Laboratorio Interactivo CSS & DOM en Vivo -->
     <section id="laboratorio" class="seccion-contenido fondo-alterno">
       <div class="contenedor">
         <header class="cabecera-seccion">
           <h2>Laboratorio Interactivo en Vivo</h2>
-          <p>Prueba cómo CSS Flexbox y JavaScript modifican elementos reales de la pantalla al instante.</p>
+          <p>Modifica propiedades reales de CSS Flexbox y del DOM para ver los cambios al instante.</p>
         </header>
+
+        <div class="banner-lab-wrap">
+          <img src="imagenes/banner-laboratorio.png" alt="Banner del Laboratorio Interactivo CSS y DOM">
+        </div>
 
         <div class="grid-laboratorio">
           <div class="controles-lab">
@@ -362,21 +328,18 @@ boton.addEventListener("click", () => {
                 <option value="flex-start">flex-start (Izquierda)</option>
                 <option value="center" selected>center (Centrado)</option>
                 <option value="space-between">space-between (Separados)</option>
-                <option value="space-around">space-around (Espaciado uniforme)</option>
+                <option value="space-around">space-around (Uniforme)</option>
                 <option value="flex-end">flex-end (Derecha)</option>
               </select>
             </div>
-
             <div class="grupo-control-lab">
-              <label for="lab-radio">2. Redondeo de esquinas (<code>border-radius</code>): <strong id="valor-radio">12px</strong></label>
+              <label for="lab-radio">2. Redondeo (<code>border-radius</code>): <strong id="valor-radio">12px</strong></label>
               <input type="range" id="lab-radio" min="0" max="40" value="12">
             </div>
-
             <div class="grupo-control-lab">
-              <label for="lab-texto">3. Texto dinámico del DOM (<code>textContent</code>):</label>
+              <label for="lab-texto">3. Texto dinámico (<code>textContent</code>):</label>
               <input type="text" id="lab-texto" value="Bloque Web" maxlength="18">
             </div>
-
             <div class="codigo-lab-vivo">
               <span>CSS aplicado en vivo:</span>
               <code id="lab-css-salida">display: flex; justify-content: center; border-radius: 12px;</code>
@@ -394,12 +357,11 @@ boton.addEventListener("click", () => {
       </div>
     </section>
 
-    <!-- Sección de Autoevaluación Aleatoria -->
     <section id="autoevaluacion" class="seccion-contenido">
       <div class="contenedor contenedor-estrecho">
         <header class="cabecera-seccion">
           <h2>Autoevaluación Aleatoria</h2>
-          <p>Cada vez que ingresas o reinicias se eligen 4 preguntas al azar de un banco de 15 preguntas técnicas.</p>
+          <p>Cada vez que ingresas o reinicias se eligen 4 preguntas al azar de nuestro banco técnico.</p>
         </header>
 
         <form id="form-evaluacion" class="formulario-evaluacion" novalidate>
@@ -422,12 +384,11 @@ boton.addEventListener("click", () => {
           </div>
         </form>
 
-        <!-- Contenedor dinámico para mensajes de validación y calificación -->
         <div id="panel-resultado" class="panel-resultado" role="status" aria-live="polite" hidden></div>
       </div>
     </section>
 
-    <!-- Sección de Autores del Proyecto -->
+    <!-- Sección de Autores (3 integrantes) -->
     <section id="autores" class="seccion-contenido fondo-alterno">
       <div class="contenedor">
         <header class="cabecera-seccion">
@@ -437,33 +398,26 @@ boton.addEventListener("click", () => {
 
         <div class="grid-autores">
           <article class="tarjeta-autor">
-            <div class="avatar-autor" aria-hidden="true">KV</div>
+            <img src="imagenes/avatar-kevin.png" alt="Avatar Kevin Villegas" class="avatar-img" width="76" height="76">
             <h3>Kevin Villegas</h3>
             <p class="rol-autor">Líder y Arquitectura Web</p>
           </article>
 
           <article class="tarjeta-autor">
-            <div class="avatar-autor" aria-hidden="true">C1</div>
-            <h3>Nombre Compañero 1</h3>
+            <img src="imagenes/avatar-carlos.png" alt="Avatar Carlos Mario Aguirre" class="avatar-img" width="76" height="76">
+            <h3>Carlos Mario Aguirre</h3>
             <p class="rol-autor">Diseño y Estilos (CSS3)</p>
           </article>
 
           <article class="tarjeta-autor">
-            <div class="avatar-autor" aria-hidden="true">C2</div>
-            <h3>Nombre Compañero 2</h3>
-            <p class="rol-autor">Estructura y Contenido (HTML5)</p>
-          </article>
-
-          <article class="tarjeta-autor">
-            <div class="avatar-autor" aria-hidden="true">C3</div>
-            <h3>Nombre Compañero 3</h3>
-            <p class="rol-autor">Interactividad y Pruebas (JS)</p>
+            <img src="imagenes/avatar-giselle.png" alt="Avatar Giselle Paola Fonseca Suarez" class="avatar-img" width="76" height="76">
+            <h3>Giselle Paola Fonseca Suarez</h3>
+            <p class="rol-autor">Estructura, Lógica y Pruebas (HTML5 / JS)</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Sección de Recursos Oficiales -->
     <section id="recursos" class="seccion-contenido">
       <div class="contenedor">
         <header class="cabecera-seccion">
@@ -471,21 +425,9 @@ boton.addEventListener("click", () => {
           <p>Documentación de referencia para profundizar en estándares web modernos.</p>
         </header>
         <ul class="lista-recursos">
-          <li>
-            <a href="https://developer.mozilla.org/es/docs/Learn" target="_blank" rel="noopener noreferrer">
-              MDN Web Docs — Aprende desarrollo web (HTML, CSS y JS)
-            </a>
-          </li>
-          <li>
-            <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">
-              W3C Markup Validation Service — Validador oficial de HTML5
-            </a>
-          </li>
-          <li>
-            <a href="https://www.w3schools.com/js/" target="_blank" rel="noopener noreferrer">
-              W3Schools — Referencia interactiva de JavaScript
-            </a>
-          </li>
+          <li><a href="https://developer.mozilla.org/es/docs/Learn" target="_blank" rel="noopener noreferrer">MDN Web Docs — Aprende desarrollo web (HTML, CSS y JS)</a></li>
+          <li><a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">W3C Markup Validation Service — Validador oficial de HTML5</a></li>
+          <li><a href="https://www.w3schools.com/js/" target="_blank" rel="noopener noreferrer">W3Schools — Referencia interactiva de JavaScript</a></li>
         </ul>
       </div>
     </section>
@@ -501,9 +443,7 @@ boton.addEventListener("click", () => {
     </div>
   </footer>
 
-  <!-- Botón flotante para volver arriba -->
   <button type="button" id="btn-arriba" class="btn-arriba" aria-label="Volver al inicio" hidden>↑</button>
-
   <script src="script.js"></script>
 </body>
 </html>
