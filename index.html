@@ -335,9 +335,13 @@ boton.addEventListener("click", () => {
           <div class="controles-lab">
             <div class="cabecera-controles-lab">
               <h3>Controles de prueba</h3>
-              <button type="button" id="lab-reset" class="btn-lab-mini" title="Volver a los valores iniciales">Restablecer</button>
+              <div class="btns-cabecera-lab">
+                <button type="button" id="lab-aleatorio" class="btn-lab-mini btn-lab-aleatorio" title="Combinar forma, textura y colores al azar">🎲 Aleatorio</button>
+                <button type="button" id="lab-reset" class="btn-lab-mini" title="Volver a los valores iniciales">Restablecer</button>
+              </div>
             </div>
 
+            <!-- Fila 1: Dirección y Alineación -->
             <div class="fila-controles-lab">
               <div class="grupo-control-lab">
                 <label for="lab-direction">1. Dirección (<code>flex-direction</code>):</label>
@@ -358,53 +362,123 @@ boton.addEventListener("click", () => {
               </div>
             </div>
 
+            <!-- Fila 2: Forma geométrica y Textura -->
             <div class="fila-controles-lab">
               <div class="grupo-control-lab">
-                <label for="lab-gap">3. Separación (<code>gap</code>): <strong id="valor-gap">14px</strong></label>
-                <input type="range" id="lab-gap" min="4" max="36" value="14">
+                <label for="lab-forma">3. Forma geométrica:</label>
+                <select id="lab-forma">
+                  <option value="rectangulo" selected>Rectángulo</option>
+                  <option value="pildora">Píldora / Cápsula</option>
+                  <option value="circulo">Círculo</option>
+                  <option value="hexagono">Hexágono</option>
+                  <option value="diamante">Diamante / Rombo</option>
+                  <option value="inclinado">Paralelogramo</option>
+                  <option value="octagono">Octágono / Escudo</option>
+                </select>
               </div>
               <div class="grupo-control-lab">
-                <label for="lab-radio">4. Redondeo (<code>border-radius</code>): <strong id="valor-radio">12px</strong></label>
-                <input type="range" id="lab-radio" min="0" max="40" value="12">
-              </div>
-            </div>
-
-            <div class="fila-controles-lab">
-              <div class="grupo-control-lab">
-                <label for="lab-texto">5. Texto en vivo (<code>textContent</code>):</label>
-                <input type="text" id="lab-texto" value="Bloque Web" maxlength="16">
-              </div>
-              <div class="grupo-control-lab">
-                <label for="lab-tema-cajas">6. Estilo de color:</label>
-                <select id="lab-tema-cajas">
-                  <option value="azul" selected>Azul / Cian</option>
-                  <option value="violeta">Violeta / Índigo</option>
-                  <option value="esmeralda">Esmeralda / Teal</option>
-                  <option value="naranja">Naranja / Ámbar</option>
+                <label for="lab-textura">4. Textura y acabado:</label>
+                <select id="lab-textura">
+                  <option value="lisa" selected>Lisa (Degradado limpio)</option>
+                  <option value="cuadricula">Cuadrícula técnica</option>
+                  <option value="puntos">Puntos (Dots)</option>
+                  <option value="rayas">Rayas diagonales</option>
+                  <option value="malla">Fibra / Malla</option>
+                  <option value="cristal">Cristal (Glassmorphism)</option>
                 </select>
               </div>
             </div>
 
+            <!-- Fila 3: Colores personalizados + Paletas rápidas -->
+            <div class="grupo-control-lab">
+              <label>5. Colores en vivo (Degradado personalizado):</label>
+              <div class="barra-colores-lab">
+                <label class="picker-pill" for="lab-color-1">
+                  <input type="color" id="lab-color-1" value="#2563eb">
+                  <span>Color 1</span>
+                </label>
+                <label class="picker-pill" for="lab-color-2">
+                  <input type="color" id="lab-color-2" value="#14b8a6">
+                  <span>Color 2</span>
+                </label>
+                <div class="paletas-rapidas" role="group" aria-label="Paletas de color rápidas">
+                  <button type="button" class="swatch-lab" data-c1="#2563eb" data-c2="#0ea5e9" style="background:linear-gradient(135deg,#2563eb,#0ea5e9)" title="Azul Cian"></button>
+                  <button type="button" class="swatch-lab" data-c1="#7c3aed" data-c2="#ec4899" style="background:linear-gradient(135deg,#7c3aed,#ec4899)" title="Violeta Neón"></button>
+                  <button type="button" class="swatch-lab" data-c1="#059669" data-c2="#14b8a6" style="background:linear-gradient(135deg,#059669,#14b8a6)" title="Esmeralda"></button>
+                  <button type="button" class="swatch-lab" data-c1="#ea580c" data-c2="#f59e0b" style="background:linear-gradient(135deg,#ea580c,#f59e0b)" title="Ámbar"></button>
+                  <button type="button" class="swatch-lab" data-c1="#334155" data-c2="#0f172a" style="background:linear-gradient(135deg,#475569,#0f172a)" title="Acero Oscuro"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fila 4: Estilo de borde y Texto -->
+            <div class="fila-controles-lab">
+              <div class="grupo-control-lab">
+                <label for="lab-borde">6. Estilo de borde (<code>border</code>):</label>
+                <select id="lab-borde">
+                  <option value="none" selected>Sin borde</option>
+                  <option value="2px solid rgba(255,255,255,0.65)">Sólido brillante</option>
+                  <option value="2px dashed rgba(255,255,255,0.7)">Guiones (dashed)</option>
+                  <option value="3px dotted rgba(255,255,255,0.75)">Punteado (dotted)</option>
+                  <option value="4px double rgba(255,255,255,0.7)">Doble (double)</option>
+                </select>
+              </div>
+              <div class="grupo-control-lab">
+                <label for="lab-texto">7. Texto en vivo (<code>textContent</code>):</label>
+                <input type="text" id="lab-texto" value="Bloque Web" maxlength="14">
+              </div>
+            </div>
+
+            <!-- Fila 5: Sliders de Separación y Redondeo -->
+            <div class="fila-controles-lab">
+              <div class="grupo-control-lab">
+                <label for="lab-gap">8. Separación (<code>gap</code>): <strong id="valor-gap">16px</strong></label>
+                <input type="range" id="lab-gap" min="6" max="36" value="16">
+              </div>
+              <div class="grupo-control-lab">
+                <label for="lab-radio">9. Redondeo (<code>border-radius</code>): <strong id="valor-radio">12px</strong></label>
+                <input type="range" id="lab-radio" min="0" max="50" value="12">
+              </div>
+            </div>
+
+            <!-- Fila 6: Sliders de Rotación, Escala y Brillo Neón -->
+            <div class="fila-controles-lab-3">
+              <div class="grupo-control-lab">
+                <label for="lab-rotar">10. Rotación: <strong id="valor-rotar">0°</strong></label>
+                <input type="range" id="lab-rotar" min="-25" max="25" value="0">
+              </div>
+              <div class="grupo-control-lab">
+                <label for="lab-escala">11. Tamaño: <strong id="valor-escala">100%</strong></label>
+                <input type="range" id="lab-escala" min="75" max="120" value="100">
+              </div>
+              <div class="grupo-control-lab">
+                <label for="lab-brillo">12. Brillo Neón: <strong id="valor-brillo">8px</strong></label>
+                <input type="range" id="lab-brillo" min="0" max="26" value="8">
+              </div>
+            </div>
+
+            <!-- Acciones DOM -->
             <div class="acciones-dom-lab">
               <button type="button" id="lab-agregar" class="btn-lab-accion">+ Agregar caja</button>
               <button type="button" id="lab-quitar" class="btn-lab-accion">− Quitar caja</button>
               <button type="button" id="lab-animar" class="btn-lab-accion" aria-pressed="false">✦ Animar cajas</button>
             </div>
 
+            <!-- Salida de CSS en vivo -->
             <div class="codigo-lab-vivo">
               <div class="cabecera-codigo-lab">
                 <span>CSS aplicado ahora (<strong id="lab-contador-cajas">3</strong> cajas):</span>
                 <button type="button" id="lab-copiar-css" class="btn-copiar">Copiar CSS</button>
               </div>
-              <code id="lab-css-salida">display: flex; flex-direction: row; justify-content: center; gap: 14px; border-radius: 12px;</code>
+              <code id="lab-css-salida">display: flex; flex-direction: row; justify-content: center; gap: 16px; border-radius: 12px;</code>
             </div>
           </div>
 
           <div class="vista-lab">
             <div id="contenedor-lab" class="contenedor-lab-demo">
-              <div class="caja-lab">Bloque Web 1</div>
-              <div class="caja-lab">Bloque Web 2</div>
-              <div class="caja-lab">Bloque Web 3</div>
+              <div class="caja-lab-wrap"><div class="caja-lab">Bloque Web 1</div></div>
+              <div class="caja-lab-wrap"><div class="caja-lab">Bloque Web 2</div></div>
+              <div class="caja-lab-wrap"><div class="caja-lab">Bloque Web 3</div></div>
             </div>
           </div>
         </div>

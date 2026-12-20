@@ -238,43 +238,108 @@ document.addEventListener("DOMContentLoaded", () => {
   actualizarProgreso();
 
   // =========================================================================
-  // 6. LABORATORIO EN VIVO AMPLIADO (FLEXBOX + DOM + COLORES + ANIMACIÓN)
+  // 6. LABORATORIO EN VIVO AVANZADO (FORMAS, TEXTURAS, COLORES, BRILLO Y DOM)
   // =========================================================================
   const labDirection = document.getElementById("lab-direction");
   const labJustify = document.getElementById("lab-justify");
+  const labForma = document.getElementById("lab-forma");
+  const labTextura = document.getElementById("lab-textura");
+  const labColor1 = document.getElementById("lab-color-1");
+  const labColor2 = document.getElementById("lab-color-2");
+  const labBorde = document.getElementById("lab-borde");
+  const labTexto = document.getElementById("lab-texto");
   const labGap = document.getElementById("lab-gap");
   const labRadio = document.getElementById("lab-radio");
-  const labTexto = document.getElementById("lab-texto");
-  const labTemaCajas = document.getElementById("lab-tema-cajas");
+  const labRotar = document.getElementById("lab-rotar");
+  const labEscala = document.getElementById("lab-escala");
+  const labBrillo = document.getElementById("lab-brillo");
+
   const valorGap = document.getElementById("valor-gap");
   const valorRadio = document.getElementById("valor-radio");
+  const valorRotar = document.getElementById("valor-rotar");
+  const valorEscala = document.getElementById("valor-escala");
+  const valorBrillo = document.getElementById("valor-brillo");
   const contadorCajas = document.getElementById("lab-contador-cajas");
+
   const btnLabAgregar = document.getElementById("lab-agregar");
   const btnLabQuitar = document.getElementById("lab-quitar");
   const btnLabAnimar = document.getElementById("lab-animar");
+  const btnLabAleatorio = document.getElementById("lab-aleatorio");
   const btnLabReset = document.getElementById("lab-reset");
   const btnLabCopiar = document.getElementById("lab-copiar-css");
   const contenedorLab = document.getElementById("contenedor-lab");
   const salidaCssLab = document.getElementById("lab-css-salida");
 
-  const paletasLab = {
-    azul: "linear-gradient(135deg, #2563eb, #0ea5e9)",
-    violeta: "linear-gradient(135deg, #7c3aed, #6366f1)",
-    esmeralda: "linear-gradient(135deg, #059669, #14b8a6)",
-    naranja: "linear-gradient(135deg, #ea580c, #f59e0b)"
-  };
+  const clasesForma = [
+    "forma-pildora", "forma-circulo", "forma-hexagono",
+    "forma-diamante", "forma-inclinado", "forma-octagono"
+  ];
 
   let labAnimado = false;
+
+  function construirFondoTextura(textura, c1, c2) {
+    const grad = `linear-gradient(135deg, ${c1}, ${c2})`;
+    switch (textura) {
+      case "cuadricula":
+        return {
+          bgImage: `linear-gradient(rgba(255,255,255,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.16) 1px, transparent 1px), ${grad}`,
+          bgSize: "14px 14px, 14px 14px, 100% 100%",
+          backdrop: "none",
+          cssExtra: "background-size: 14px 14px;"
+        };
+      case "puntos":
+        return {
+          bgImage: `radial-gradient(rgba(255,255,255,0.28) 1.6px, transparent 1.6px), ${grad}`,
+          bgSize: "12px 12px, 100% 100%",
+          backdrop: "none",
+          cssExtra: "background-image: radial-gradient(...);"
+        };
+      case "rayas":
+        return {
+          bgImage: `repeating-linear-gradient(45deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 6px, transparent 6px, transparent 12px), ${grad}`,
+          bgSize: "auto, 100% 100%",
+          backdrop: "none",
+          cssExtra: "background-image: repeating-linear-gradient(45deg, ...);"
+        };
+      case "malla":
+        return {
+          bgImage: `repeating-linear-gradient(45deg, rgba(255,255,255,0.11) 0 2px, transparent 2px 10px), repeating-linear-gradient(-45deg, rgba(0,0,0,0.18) 0 2px, transparent 2px 10px), ${grad}`,
+          bgSize: "auto, auto, 100% 100%",
+          backdrop: "none",
+          cssExtra: "background-image: crosshatch-malla;"
+        };
+      case "cristal":
+        return {
+          bgImage: `linear-gradient(135deg, ${c1}55, ${c2}44)`,
+          bgSize: "100% 100%",
+          backdrop: "blur(8px)",
+          cssExtra: "backdrop-filter: blur(8px);"
+        };
+      default:
+        return {
+          bgImage: grad,
+          bgSize: "100% 100%",
+          backdrop: "none",
+          cssExtra: ""
+        };
+    }
+  }
 
   function actualizarLaboratorio() {
     if (!contenedorLab) return;
     const direction = labDirection ? labDirection.value : "row";
     const justify = labJustify ? labJustify.value : "center";
-    const gap = labGap ? labGap.value : "14";
+    const forma = labForma ? labForma.value : "rectangulo";
+    const textura = labTextura ? labTextura.value : "lisa";
+    const c1 = labColor1 ? labColor1.value : "#2563eb";
+    const c2 = labColor2 ? labColor2.value : "#14b8a6";
+    const borde = labBorde ? labBorde.value : "none";
+    const gap = labGap ? labGap.value : "16";
     const radio = labRadio ? labRadio.value : "12";
+    const rotar = labRotar ? labRotar.value : "0";
+    const escala = labEscala ? labEscala.value : "100";
+    const brillo = labBrillo ? labBrillo.value : "8";
     const textoBase = labTexto && labTexto.value.trim() ? labTexto.value.trim() : "Bloque";
-    const tema = labTemaCajas ? labTemaCajas.value : "azul";
-    const fondoCaja = paletasLab[tema] || paletasLab.azul;
 
     contenedorLab.style.flexDirection = direction;
     contenedorLab.style.justifyContent = justify;
@@ -282,45 +347,84 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (valorGap) valorGap.textContent = `${gap}px`;
     if (valorRadio) valorRadio.textContent = `${radio}px`;
+    if (valorRotar) valorRotar.textContent = `${rotar}°`;
+    if (valorEscala) valorEscala.textContent = `${escala}%`;
+    if (valorBrillo) valorBrillo.textContent = `${brillo}px`;
 
-    const cajas = contenedorLab.querySelectorAll(".caja-lab");
-    if (contadorCajas) contadorCajas.textContent = String(cajas.length);
+    const tex = construirFondoTextura(textura, c1, c2);
+    const wraps = contenedorLab.querySelectorAll(".caja-lab-wrap");
+    if (contadorCajas) contadorCajas.textContent = String(wraps.length);
 
-    cajas.forEach((caja, idx) => {
+    wraps.forEach((wrap, idx) => {
+      const caja = wrap.querySelector(".caja-lab");
+      if (!caja) return;
+
+      wrap.style.transform = `rotate(${rotar}deg) scale(${(Number(escala) / 100).toFixed(2)})`;
+      wrap.style.filter = Number(brillo) > 0 ? `drop-shadow(0 0 ${brillo}px ${c1}99)` : "none";
+      wrap.classList.toggle("animada", labAnimado);
+      wrap.style.animationDelay = `${idx * 0.16}s`;
+
+      caja.classList.remove(...clasesForma);
+      if (forma !== "rectangulo") caja.classList.add(`forma-${forma}`);
+
       caja.style.borderRadius = `${radio}px`;
-      caja.style.background = fondoCaja;
+      caja.style.backgroundImage = tex.bgImage;
+      caja.style.backgroundSize = tex.bgSize;
+      caja.style.backdropFilter = tex.backdrop;
+      caja.style.border = textura === "cristal" && borde === "none" ? "1.5px solid rgba(255,255,255,0.45)" : borde;
       caja.textContent = `${textoBase} ${idx + 1}`;
-      caja.classList.toggle("animada", labAnimado);
-      caja.style.animationDelay = `${idx * 0.15}s`;
     });
 
     if (salidaCssLab) {
-      salidaCssLab.textContent = `display: flex; flex-direction: ${direction}; justify-content: ${justify}; gap: ${gap}px; border-radius: ${radio}px;`;
+      const partes = [
+        `display: flex;`,
+        `flex-direction: ${direction};`,
+        `justify-content: ${justify};`,
+        `gap: ${gap}px;`,
+        `background: linear-gradient(135deg, ${c1}, ${c2});`,
+        forma === "rectangulo" ? `border-radius: ${radio}px;` : `/* forma: ${forma} */`,
+        rotar !== "0" || escala !== "100" ? `transform: rotate(${rotar}deg) scale(${(Number(escala) / 100).toFixed(2)});` : "",
+        Number(brillo) > 0 ? `filter: drop-shadow(0 0 ${brillo}px ${c1});` : "",
+        borde !== "none" ? `border: ${borde};` : "",
+        tex.cssExtra
+      ].filter(Boolean);
+      salidaCssLab.textContent = partes.join(" ");
     }
   }
 
-  if (labDirection) labDirection.addEventListener("change", actualizarLaboratorio);
-  if (labJustify) labJustify.addEventListener("change", actualizarLaboratorio);
-  if (labGap) labGap.addEventListener("input", actualizarLaboratorio);
-  if (labRadio) labRadio.addEventListener("input", actualizarLaboratorio);
-  if (labTexto) labTexto.addEventListener("input", actualizarLaboratorio);
-  if (labTemaCajas) labTemaCajas.addEventListener("change", actualizarLaboratorio);
+  [labDirection, labJustify, labForma, labTextura, labBorde].forEach((el) => {
+    if (el) el.addEventListener("change", actualizarLaboratorio);
+  });
+  [labColor1, labColor2, labGap, labRadio, labRotar, labEscala, labBrillo, labTexto].forEach((el) => {
+    if (el) el.addEventListener("input", actualizarLaboratorio);
+  });
+
+  document.querySelectorAll(".swatch-lab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (labColor1) labColor1.value = btn.getAttribute("data-c1");
+      if (labColor2) labColor2.value = btn.getAttribute("data-c2");
+      actualizarLaboratorio();
+    });
+  });
 
   if (btnLabAgregar && contenedorLab) {
     btnLabAgregar.addEventListener("click", () => {
-      if (contenedorLab.querySelectorAll(".caja-lab").length >= 6) return;
-      const nueva = document.createElement("div");
-      nueva.className = "caja-lab";
-      contenedorLab.appendChild(nueva);
+      if (contenedorLab.querySelectorAll(".caja-lab-wrap").length >= 6) return;
+      const wrap = document.createElement("div");
+      wrap.className = "caja-lab-wrap";
+      const caja = document.createElement("div");
+      caja.className = "caja-lab";
+      wrap.appendChild(caja);
+      contenedorLab.appendChild(wrap);
       actualizarLaboratorio();
     });
   }
 
   if (btnLabQuitar && contenedorLab) {
     btnLabQuitar.addEventListener("click", () => {
-      const cajas = contenedorLab.querySelectorAll(".caja-lab");
-      if (cajas.length <= 1) return;
-      cajas[cajas.length - 1].remove();
+      const wraps = contenedorLab.querySelectorAll(".caja-lab-wrap");
+      if (wraps.length <= 1) return;
+      wraps[wraps.length - 1].remove();
       actualizarLaboratorio();
     });
   }
@@ -335,21 +439,48 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  if (btnLabAleatorio) {
+    btnLabAleatorio.addEventListener("click", () => {
+      const formas = ["rectangulo", "pildora", "circulo", "hexagono", "diamante", "inclinado", "octagono"];
+      const texturas = ["lisa", "cuadricula", "puntos", "rayas", "malla", "cristal"];
+      const paresColor = [
+        ["#2563eb", "#0ea5e9"], ["#7c3aed", "#ec4899"], ["#059669", "#14b8a6"],
+        ["#ea580c", "#f59e0b"], ["#0284c7", "#6366f1"], ["#db2777", "#8b5cf6"]
+      ];
+      const par = paresColor[Math.floor(Math.random() * paresColor.length)];
+      if (labForma) labForma.value = formas[Math.floor(Math.random() * formas.length)];
+      if (labTextura) labTextura.value = texturas[Math.floor(Math.random() * texturas.length)];
+      if (labColor1) labColor1.value = par[0];
+      if (labColor2) labColor2.value = par[1];
+      if (labRadio) labRadio.value = String(Math.floor(Math.random() * 34));
+      if (labRotar) labRotar.value = String(Math.floor(Math.random() * 25) - 12);
+      if (labBrillo) labBrillo.value = String(6 + Math.floor(Math.random() * 18));
+      actualizarLaboratorio();
+    });
+  }
+
   if (btnLabReset && contenedorLab) {
     btnLabReset.addEventListener("click", () => {
       if (labDirection) labDirection.value = "row";
       if (labJustify) labJustify.value = "center";
-      if (labGap) labGap.value = "14";
+      if (labForma) labForma.value = "rectangulo";
+      if (labTextura) labTextura.value = "lisa";
+      if (labColor1) labColor1.value = "#2563eb";
+      if (labColor2) labColor2.value = "#14b8a6";
+      if (labBorde) labBorde.value = "none";
+      if (labGap) labGap.value = "16";
       if (labRadio) labRadio.value = "12";
+      if (labRotar) labRotar.value = "0";
+      if (labEscala) labEscala.value = "100";
+      if (labBrillo) labBrillo.value = "8";
       if (labTexto) labTexto.value = "Bloque Web";
-      if (labTemaCajas) labTemaCajas.value = "azul";
       labAnimado = false;
       if (btnLabAnimar) {
         btnLabAnimar.classList.remove("activo");
         btnLabAnimar.setAttribute("aria-pressed", "false");
         btnLabAnimar.textContent = "✦ Animar cajas";
       }
-      contenedorLab.innerHTML = '<div class="caja-lab">Bloque Web 1</div><div class="caja-lab">Bloque Web 2</div><div class="caja-lab">Bloque Web 3</div>';
+      contenedorLab.innerHTML = '<div class="caja-lab-wrap"><div class="caja-lab">Bloque Web 1</div></div><div class="caja-lab-wrap"><div class="caja-lab">Bloque Web 2</div></div><div class="caja-lab-wrap"><div class="caja-lab">Bloque Web 3</div></div>';
       actualizarLaboratorio();
     });
   }

@@ -427,3 +427,89 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 0.88em; color
 @media (max-width: 600px) {
   .fila-controles-lab { grid-template-columns: 1fr; }
 }
+
+
+/* Laboratorio Avanzado: Formas, Texturas, Color Pickers y Brillo */
+.btns-cabecera-lab { display: flex; gap: 0.45rem; }
+.btn-lab-aleatorio { color: var(--color-cian); border-color: rgba(56, 189, 248, 0.4); }
+.btn-lab-aleatorio:hover { background-color: rgba(56, 189, 248, 0.16); }
+
+.fila-controles-lab-3 {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+}
+
+.barra-colores-lab {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem;
+}
+.picker-pill {
+  display: inline-flex !important; align-items: center; gap: 0.45rem;
+  background-color: var(--color-fondo); border: 1px solid var(--color-borde);
+  border-radius: 8px; padding: 0.3rem 0.65rem 0.3rem 0.35rem; cursor: pointer;
+  margin-bottom: 0 !important; font-size: 0.82rem !important;
+}
+.picker-pill input[type="color"] {
+  width: 26px; height: 26px; border: none; background: transparent; cursor: pointer; padding: 0;
+}
+.paletas-rapidas {
+  display: inline-flex; align-items: center; gap: 0.4rem; margin-left: auto;
+}
+.swatch-lab {
+  width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.swatch-lab:hover { transform: scale(1.15); border-color: #ffffff; }
+
+.vista-lab { min-height: 360px; }
+.contenedor-lab-demo {
+  min-height: 310px;
+  padding: 1.75rem 1.25rem;
+  background-image:
+    radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.caja-lab-wrap {
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.caja-lab-wrap.animada {
+  animation: flotarCajaLab 2.1s ease-in-out infinite;
+}
+
+.caja-lab {
+  min-width: 112px; min-height: 68px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0.9rem 1.15rem;
+  font-weight: 700; font-size: 0.88rem; color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  transition: border-radius 0.2s ease, clip-path 0.25s ease, width 0.2s ease, height 0.2s ease, border 0.2s ease;
+}
+
+/* Formas geométricas */
+.caja-lab.forma-pildora { border-radius: 999px !important; padding: 0.85rem 1.45rem; }
+.caja-lab.forma-circulo {
+  width: 108px; height: 108px; min-width: 108px; padding: 0.5rem;
+  border-radius: 50% !important;
+}
+.caja-lab.forma-hexagono {
+  width: 122px; height: 106px; padding: 0.6rem;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+.caja-lab.forma-diamante {
+  width: 116px; height: 116px; padding: 0.6rem;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+.caja-lab.forma-inclinado {
+  padding: 0.9rem 1.55rem;
+  clip-path: polygon(12% 0%, 100% 0%, 88% 100%, 0% 100%);
+}
+.caja-lab.forma-octagono {
+  width: 114px; height: 114px; padding: 0.6rem;
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+
+@media (max-width: 680px) {
+  .fila-controles-lab-3 { grid-template-columns: 1fr; }
+  .paletas-rapidas { margin-left: 0; }
+}
