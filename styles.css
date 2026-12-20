@@ -11,6 +11,8 @@
   --color-borde: #cbd5e1;
   --color-hero-1: #eff6ff;
   --color-hero-2: #f8fafc;
+  --color-codigo-fondo: #0f172a;
+  --color-codigo-texto: #e2e8f0;
   --color-exito-fondo: #ecfdf5;
   --color-exito-borde: #059669;
   --color-exito-texto: #064e3b;
@@ -21,7 +23,7 @@
   --sombra-suave: 0 4px 14px rgba(15, 23, 42, 0.08);
 }
 
-/* Variables para Modo Oscuro */
+/* Variables para Modo Oscuro (Predeterminado) */
 body.modo-oscuro {
   --color-primario: #3b82f6;
   --color-primario-oscuro: #0f172a;
@@ -34,6 +36,8 @@ body.modo-oscuro {
   --color-borde: #334155;
   --color-hero-1: #0f172a;
   --color-hero-2: #1e293b;
+  --color-codigo-fondo: #020617;
+  --color-codigo-texto: #38bdf8;
   --color-exito-fondo: #064e3b;
   --color-exito-borde: #34d399;
   --color-exito-texto: #ecfdf5;
@@ -437,12 +441,16 @@ body.modo-oscuro .encabezado {
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px dashed var(--color-borde);
-  font-size: 0.93rem;
+  font-size: 0.92rem;
 }
 
 .detalle-oculto h4 {
-  margin-bottom: 0.5rem;
+  margin: 0.75rem 0 0.45rem;
   color: var(--color-texto);
+}
+
+.detalle-oculto h4:first-child {
+  margin-top: 0;
 }
 
 .detalle-oculto ul {
@@ -450,7 +458,19 @@ body.modo-oscuro .encabezado {
 }
 
 .detalle-oculto li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.bloque-codigo {
+  background-color: var(--color-codigo-fondo);
+  color: var(--color-codigo-texto);
+  padding: 0.85rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  border: 1px solid var(--color-borde);
 }
 
 /* Formulario accesible */

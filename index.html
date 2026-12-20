@@ -7,7 +7,7 @@
   <title>WebFácil CUN | Guía Interactiva de Desarrollo Web</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="modo-oscuro">
   <!-- Barra de progreso de lectura -->
   <div id="barra-progreso" class="barra-progreso" aria-hidden="true"></div>
 
@@ -27,8 +27,8 @@
           <li><a href="#recursos">Recursos</a></li>
         </ul>
       </nav>
-      <button type="button" id="btn-tema" class="boton-tema" aria-label="Cambiar entre modo claro y oscuro">
-        🌙 Modo oscuro
+      <button type="button" id="btn-tema" class="boton-tema" aria-label="Cambiar entre modo oscuro y claro">
+        ☀️ Modo claro
       </button>
     </div>
   </header>
@@ -42,8 +42,8 @@
           <h2>Aprende los fundamentos del desarrollo web front-end</h2>
           <p>
             Explora los conceptos clave de <strong>HTML5</strong>, <strong>CSS3</strong> y <strong>JavaScript</strong>,
-            despliega ejemplos prácticos en cada módulo, registra tu progreso y pon a prueba tus conocimientos
-            con nuestra autoevaluación interactiva.
+            revisa ejemplos prácticos ampliados en cada módulo, registra tu progreso y pon a prueba tus conocimientos
+            con nuestra autoevaluación aleatoria.
           </p>
           <div class="acciones-hero">
             <a href="#modulos" class="boton boton-primario">Explorar módulos</a>
@@ -56,12 +56,12 @@
       </div>
     </section>
 
-    <!-- Sección de módulos de estudio con filtros y progreso -->
+    <!-- Sección de módulos de estudio ampliados -->
     <section id="modulos" class="seccion-contenido">
       <div class="contenedor">
         <header class="cabecera-seccion">
           <h2>Módulos de Estudio</h2>
-          <p>Filtra por tecnología, despliega la guía rápida y marca cada módulo cuando lo domines.</p>
+          <p>Filtra por tecnología, despliega la guía ampliada con ejemplos de código y marca tu avance.</p>
         </header>
 
         <!-- Barra de progreso de estudio -->
@@ -92,21 +92,28 @@
                 Marcar visto
               </button>
             </div>
-            <h3>HTML5 Semántico</h3>
+            <h3>HTML5 Semántico y Accesible</h3>
             <p>
-              Define el significado y la organización del contenido mediante etiquetas descriptivas que
-              mejoran la accesibilidad y el posicionamiento.
+              HTML5 es el esqueleto de cualquier sitio web. Permite organizar textos, imágenes, enlaces y formularios
+              mediante etiquetas semánticas que ayudan tanto a los navegadores como a los lectores de pantalla y motores
+              de búsqueda (SEO).
             </p>
             <button type="button" class="boton boton-detalle" data-objetivo="detalle-html" aria-expanded="false">
-              Ver clave práctica
+              Ver guía ampliada
             </button>
             <div id="detalle-html" class="detalle-oculto" hidden>
-              <h4>Buenas prácticas esenciales:</h4>
+              <h4>Conceptos clave y buenas prácticas:</h4>
               <ul>
-                <li>Usar etiquetas estructurales como <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code> y <code>&lt;footer&gt;</code>.</li>
-                <li>Vincular cada <code>&lt;label for="id"&gt;</code> con su control de formulario correspondiente.</li>
-                <li>Validar la sintaxis en el validador oficial del W3C.</li>
+                <li><strong>Estructura semántica:</strong> usa <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code> y <code>&lt;footer&gt;</code> en lugar de abusar de <code>&lt;div&gt;</code>.</li>
+                <li><strong>Jerarquía de títulos:</strong> utiliza un solo <code>&lt;h1&gt;</code> principal y ordena los subtítulos con <code>&lt;h2&gt;</code> y <code>&lt;h3&gt;</code>.</li>
+                <li><strong>Formularios accesibles:</strong> conecta cada <code>&lt;label for="id"&gt;</code> con su <code>&lt;input id="..."&gt;</code> y añade texto <code>alt</code> descriptivo a las imágenes.</li>
               </ul>
+              <h4>Ejemplo práctico:</h4>
+              <pre class="bloque-codigo"><code>&lt;article&gt;
+  &lt;h2&gt;Curso HTML5&lt;/h2&gt;
+  &lt;label for="correo"&gt;Correo:&lt;/label&gt;
+  &lt;input id="correo" type="email" required&gt;
+&lt;/article&gt;</code></pre>
             </div>
           </article>
 
@@ -118,21 +125,27 @@
                 Marcar visto
               </button>
             </div>
-            <h3>CSS3 y Diseño Adaptable</h3>
+            <h3>CSS3, Variables y Diseño Adaptable</h3>
             <p>
-              Controla colores, tipografía, espaciados y distribución visual mediante hojas de estilo externas
-              coherentes en distintos dispositivos.
+              CSS3 controla la apariencia visual del proyecto: paletas de color, tipografías, sombras, animaciones
+              y la distribución de los elementos para que el sitio se vea ordenado en computadores, tabletas y celulares.
             </p>
             <button type="button" class="boton boton-detalle" data-objetivo="detalle-css" aria-expanded="false">
-              Ver clave práctica
+              Ver guía ampliada
             </button>
             <div id="detalle-css" class="detalle-oculto" hidden>
-              <h4>Buenas prácticas esenciales:</h4>
+              <h4>Conceptos clave y buenas prácticas:</h4>
               <ul>
-                <li>Mantener un contraste alto entre textos, bordes y fondos para facilitar la lectura.</li>
-                <li>Organizar columnas y alineaciones con <strong>Flexbox</strong> y <strong>CSS Grid</strong>.</li>
-                <li>Adaptar bloques mediante consultas de medios (<code>@media</code>).</li>
+                <li><strong>Modelo de caja (Box Model):</strong> domina <code>margin</code>, <code>border</code>, <code>padding</code> y usa <code>box-sizing: border-box</code> para evitar desbordamientos.</li>
+                <li><strong>Flexbox y CSS Grid:</strong> usa Flexbox para alinear barras o botones en una dimensión, y Grid para cuadrículas de tarjetas en filas y columnas.</li>
+                <li><strong>Diseño responsivo y variables:</strong> define colores en <code>:root</code> (útil para modo oscuro) y adapta pantallas pequeñas con <code>@media</code>.</li>
               </ul>
+              <h4>Ejemplo práctico:</h4>
+              <pre class="bloque-codigo"><code>.grid-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}</code></pre>
             </div>
           </article>
 
@@ -144,33 +157,38 @@
                 Marcar visto
               </button>
             </div>
-            <h3>JavaScript y el DOM</h3>
+            <h3>JavaScript, Eventos y el DOM</h3>
             <p>
-              Permite responder a las acciones del usuario, validar datos ingresados y actualizar el contenido
-              de la página en tiempo real sin recargarla.
+              JavaScript da vida a la página web. Permite detectar clics, validar formularios, cambiar estilos en tiempo
+              real, guardar preferencias en el navegador y generar contenido dinámico sin recargar el sitio.
             </p>
             <button type="button" class="boton boton-detalle" data-objetivo="detalle-js" aria-expanded="false">
-              Ver clave práctica
+              Ver guía ampliada
             </button>
             <div id="detalle-js" class="detalle-oculto" hidden>
-              <h4>Buenas prácticas esenciales:</h4>
+              <h4>Conceptos clave y buenas prácticas:</h4>
               <ul>
-                <li>Separar la lógica en un archivo externo <code>script.js</code>.</li>
-                <li>Capturar acciones con <code>addEventListener</code> en lugar de atributos en línea.</li>
-                <li>Comprobar la consola del navegador para garantizar cero errores de ejecución.</li>
+                <li><strong>Manipulación del DOM:</strong> selecciona elementos con <code>getElementById()</code> o <code>querySelectorAll()</code> para modificar su texto o clases.</li>
+                <li><strong>Gestión de eventos:</strong> escucha acciones del usuario con <code>addEventListener("click", ...)</code> y evita recargas no deseadas con <code>preventDefault()</code>.</li>
+                <li><strong>Persistencia local:</strong> usa <code>localStorage</code> para recordar configuraciones como el tema oscuro o el progreso del estudiante.</li>
               </ul>
+              <h4>Ejemplo práctico:</h4>
+              <pre class="bloque-codigo"><code>const btn = document.getElementById("btn");
+btn.addEventListener("click", () => {
+  document.body.classList.toggle("activo");
+});</code></pre>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Sección de formulario de autoevaluación -->
+    <!-- Sección de formulario de autoevaluación aleatoria -->
     <section id="autoevaluacion" class="seccion-contenido fondo-alterno">
       <div class="contenedor contenedor-estrecho">
         <header class="cabecera-seccion">
-          <h2>Autoevaluación Rápida</h2>
-          <p>Completa tus datos, responde las tres preguntas y verifica tu resultado al instante.</p>
+          <h2>Autoevaluación Aleatoria</h2>
+          <p>Cada vez que entras a la página se seleccionan 4 preguntas al azar de nuestro banco de 12 preguntas.</p>
         </header>
 
         <form id="form-evaluacion" class="formulario-evaluacion" novalidate>
@@ -183,42 +201,14 @@
           </fieldset>
 
           <fieldset class="grupo-campos">
-            <legend>2. Cuestionario de conceptos básicos</legend>
-
-            <div class="campo">
-              <label for="pregunta-1">Pregunta 1: ¿Cuál es la función principal de HTML5 en una página web?</label>
-              <select id="pregunta-1" name="pregunta1" required>
-                <option value="">-- Selecciona una respuesta --</option>
-                <option value="estilos">Definir colores, márgenes y animaciones visuales</option>
-                <option value="estructura">Estructurar el contenido y la semántica del documento</option>
-                <option value="servidor">Administrar bases de datos en el servidor</option>
-              </select>
-            </div>
-
-            <div class="campo">
-              <label for="pregunta-2">Pregunta 2: ¿Qué atributo vincula una etiqueta &lt;label&gt; con el identificador de un campo?</label>
-              <select id="pregunta-2" name="pregunta2" required>
-                <option value="">-- Selecciona una respuesta --</option>
-                <option value="for">El atributo for</option>
-                <option value="href">El atributo href</option>
-                <option value="src">El atributo src</option>
-              </select>
-            </div>
-
-            <div class="campo">
-              <label for="pregunta-3">Pregunta 3: ¿Qué método de JavaScript permite escuchar eventos como clics o envíos de formulario?</label>
-              <select id="pregunta-3" name="pregunta3" required>
-                <option value="">-- Selecciona una respuesta --</option>
-                <option value="querySelector">document.querySelector()</option>
-                <option value="addEventListener">elemento.addEventListener()</option>
-                <option value="parseInt">Number.parseInt()</option>
-              </select>
-            </div>
+            <legend>2. Cuestionario aleatorio (4 preguntas)</legend>
+            <!-- Aquí JavaScript inserta las 4 preguntas al azar -->
+            <div id="contenedor-preguntas"></div>
           </fieldset>
 
           <div class="botones-formulario">
             <button type="submit" class="boton boton-primario">Calificar respuestas</button>
-            <button type="button" id="btn-reiniciar" class="boton boton-secundario">Limpiar formulario</button>
+            <button type="button" id="btn-reiniciar" class="boton boton-secundario">Nuevas preguntas / Limpiar</button>
           </div>
         </form>
 
