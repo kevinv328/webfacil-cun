@@ -1,19 +1,46 @@
-/* Variables de color, tipografía y espaciado */
+/* Variables de color, tipografía y espaciado (Modo Claro) */
 :root {
   --color-primario: #1d4ed8;
   --color-primario-oscuro: #1e3a8a;
   --color-acento: #0f766e;
   --color-fondo: #ffffff;
   --color-fondo-suave: #f1f5f9;
+  --color-tarjeta: #ffffff;
   --color-texto: #0f172a;
   --color-texto-secundario: #334155;
   --color-borde: #cbd5e1;
+  --color-hero-1: #eff6ff;
+  --color-hero-2: #f8fafc;
   --color-exito-fondo: #ecfdf5;
   --color-exito-borde: #059669;
+  --color-exito-texto: #064e3b;
   --color-error-fondo: #fef2f2;
   --color-error-borde: #dc2626;
+  --color-error-texto: #7f1d1d;
   --radio-borde: 10px;
   --sombra-suave: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+/* Variables para Modo Oscuro */
+body.modo-oscuro {
+  --color-primario: #3b82f6;
+  --color-primario-oscuro: #0f172a;
+  --color-acento: #14b8a6;
+  --color-fondo: #0b1120;
+  --color-fondo-suave: #111827;
+  --color-tarjeta: #1e293b;
+  --color-texto: #f1f5f9;
+  --color-texto-secundario: #cbd5e1;
+  --color-borde: #334155;
+  --color-hero-1: #0f172a;
+  --color-hero-2: #1e293b;
+  --color-exito-fondo: #064e3b;
+  --color-exito-borde: #34d399;
+  --color-exito-texto: #ecfdf5;
+  --color-error-fondo: #7f1d1d;
+  --color-error-borde: #f87171;
+  --color-error-texto: #fef2f2;
+  --sombra-suave: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
 
 /* Reinicio básico y configuración global */
@@ -33,6 +60,19 @@ body {
   line-height: 1.6;
   color: var(--color-texto);
   background-color: var(--color-fondo);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Barra de progreso superior */
+.barra-progreso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background-color: #38bdf8;
+  z-index: 200;
+  transition: width 0.1s linear;
 }
 
 .contenedor {
@@ -45,15 +85,20 @@ body {
   max-width: 760px;
 }
 
-/* Encabezado y navegación con Flexbox */
+/* Encabezado y navegación */
 .encabezado {
-  background-color: var(--color-primario-oscuro);
+  background-color: #1e3a8a;
   color: #ffffff;
   padding: 1rem 0;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+body.modo-oscuro .encabezado {
+  background-color: #020617;
+  border-bottom: 1px solid var(--color-borde);
 }
 
 .barra-superior {
@@ -87,7 +132,7 @@ body {
 .menu-navegacion {
   list-style: none;
   display: flex;
-  gap: 1.25rem;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
@@ -107,9 +152,25 @@ body {
   outline-offset: 2px;
 }
 
-/* Sección Hero con CSS Grid */
+.boton-tema {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.boton-tema:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Sección Hero */
 .seccion-hero {
-  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+  background: linear-gradient(135deg, var(--color-hero-1) 0%, var(--color-hero-2) 100%);
   padding: 3.5rem 0;
   border-bottom: 1px solid var(--color-borde);
 }
@@ -133,7 +194,7 @@ body {
   font-size: 2rem;
   line-height: 1.25;
   margin-bottom: 1rem;
-  color: var(--color-primario-oscuro);
+  color: var(--color-texto);
 }
 
 .hero-texto p {
@@ -178,17 +239,17 @@ body {
 }
 
 .boton-primario:hover {
-  background-color: var(--color-primario-oscuro);
+  filter: brightness(0.9);
 }
 
 .boton-secundario {
-  background-color: #ffffff;
-  color: var(--color-primario-oscuro);
-  border-color: var(--color-primario-oscuro);
+  background-color: var(--color-tarjeta);
+  color: var(--color-texto);
+  border-color: var(--color-borde);
 }
 
 .boton-secundario:hover {
-  background-color: #e2e8f0;
+  background-color: var(--color-fondo-suave);
 }
 
 .boton-detalle {
@@ -199,7 +260,7 @@ body {
 }
 
 .boton-detalle:hover {
-  background-color: #115e59;
+  filter: brightness(0.9);
 }
 
 /* Secciones generales */
@@ -215,17 +276,79 @@ body {
 
 .cabecera-seccion {
   text-align: center;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
 }
 
 .cabecera-seccion h2 {
   font-size: 1.75rem;
-  color: var(--color-primario-oscuro);
+  color: var(--color-texto);
   margin-bottom: 0.4rem;
 }
 
 .cabecera-seccion p {
   color: var(--color-texto-secundario);
+}
+
+/* Panel de progreso de estudio */
+.panel-progreso {
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.progreso-texto {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.92rem;
+}
+
+.pista-progreso {
+  width: 100%;
+  height: 10px;
+  background-color: var(--color-fondo-suave);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.relleno-progreso {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-primario), var(--color-acento));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Filtros de módulos */
+.filtros-modulos {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.btn-filtro {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-tarjeta);
+  color: var(--color-texto);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-filtro:hover,
+.btn-filtro.activo {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  border-color: var(--color-primario);
 }
 
 /* Cuadrícula de módulos */
@@ -237,20 +360,36 @@ body {
 }
 
 .tarjeta-modulo {
-  background-color: #ffffff;
+  background-color: var(--color-tarjeta);
   border: 1px solid var(--color-borde);
   border-radius: var(--radio-borde);
   padding: 1.5rem;
   box-shadow: var(--sombra-suave);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta-modulo:hover {
+  transform: translateY(-4px);
+}
+
+.tarjeta-modulo.completado {
+  border-color: var(--color-exito-borde);
+}
+
+.cabecera-tarjeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .etiqueta-tecnologia {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   padding: 0.2rem 0.65rem;
   border-radius: 6px;
-  margin-bottom: 0.75rem;
 }
 
 .etiqueta-tecnologia.html {
@@ -268,9 +407,30 @@ body {
   color: #92400e;
 }
 
+.btn-completar {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-fondo-suave);
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.btn-completar.activo {
+  background-color: var(--color-exito-borde);
+  color: #ffffff;
+  border-color: var(--color-exito-borde);
+}
+
 .tarjeta-modulo h3 {
   margin-bottom: 0.6rem;
   font-size: 1.25rem;
+}
+
+.tarjeta-modulo p {
+  color: var(--color-texto-secundario);
 }
 
 .detalle-oculto {
@@ -282,7 +442,7 @@ body {
 
 .detalle-oculto h4 {
   margin-bottom: 0.5rem;
-  color: var(--color-primario-oscuro);
+  color: var(--color-texto);
 }
 
 .detalle-oculto ul {
@@ -293,9 +453,9 @@ body {
   margin-bottom: 0.4rem;
 }
 
-/* Formulario accesible con contraste adecuado */
+/* Formulario accesible */
 .formulario-evaluacion {
-  background-color: #ffffff;
+  background-color: var(--color-tarjeta);
   padding: 1.75rem;
   border: 1px solid var(--color-borde);
   border-radius: var(--radio-borde);
@@ -303,7 +463,7 @@ body {
 }
 
 .grupo-campos {
-  border: 1px solid #94a3b8;
+  border: 1px solid var(--color-borde);
   border-radius: 8px;
   padding: 1.25rem;
   margin-bottom: 1.5rem;
@@ -311,7 +471,7 @@ body {
 
 .grupo-campos legend {
   font-weight: 700;
-  color: var(--color-primario-oscuro);
+  color: var(--color-texto);
   padding: 0 0.5rem;
 }
 
@@ -336,15 +496,15 @@ body {
   padding: 0.65rem 0.8rem;
   font-size: 1rem;
   color: var(--color-texto);
-  background-color: #ffffff;
-  border: 2px solid #64748b;
+  background-color: var(--color-fondo);
+  border: 2px solid var(--color-borde);
   border-radius: 6px;
 }
 
 .campo input:focus,
 .campo select:focus {
   border-color: var(--color-primario);
-  outline: 3px solid rgba(29, 78, 216, 0.25);
+  outline: 3px solid rgba(59, 130, 246, 0.25);
 }
 
 .botones-formulario {
@@ -364,18 +524,63 @@ body {
 .panel-resultado.exito {
   background-color: var(--color-exito-fondo);
   border-color: var(--color-exito-borde);
-  color: #064e3b;
+  color: var(--color-exito-texto);
 }
 
 .panel-resultado.error {
   background-color: var(--color-error-fondo);
   border-color: var(--color-error-borde);
-  color: #7f1d1d;
+  color: var(--color-error-texto);
 }
 
 .panel-resultado ul {
   margin-top: 0.65rem;
   padding-left: 1.25rem;
+}
+
+/* Sección de Autores */
+.grid-autores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta-autor {
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--sombra-suave);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-autor:hover {
+  transform: translateY(-6px);
+}
+
+.avatar-autor {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarjeta-autor h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.rol-autor {
+  font-size: 0.9rem;
+  color: var(--color-texto-secundario);
 }
 
 /* Lista de recursos */
@@ -390,28 +595,57 @@ body {
 .lista-recursos a {
   display: block;
   padding: 0.9rem 1.15rem;
-  background-color: var(--color-fondo-suave);
+  background-color: var(--color-tarjeta);
   border: 1px solid var(--color-borde);
   border-radius: 8px;
-  color: var(--color-primario-oscuro);
+  color: var(--color-primario);
   font-weight: 600;
   text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.2s ease;
 }
 
 .lista-recursos a:hover {
-  background-color: #dbeafe;
+  transform: translateX(4px);
+  border-color: var(--color-primario);
 }
 
 /* Pie de página */
 .pie-pagina {
-  background-color: var(--color-primario-oscuro);
+  background-color: #1e3a8a;
   color: #ffffff;
   text-align: center;
   padding: 1.35rem 0;
   font-size: 0.92rem;
 }
 
-/* Diseño responsivo para tabletas y teléfonos */
+body.modo-oscuro .pie-pagina {
+  background-color: #020617;
+  border-top: 1px solid var(--color-borde);
+}
+
+/* Botón flotante volver arriba */
+.btn-arriba {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--color-primario);
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 150;
+}
+
+.btn-arriba:hover {
+  transform: translateY(-2px);
+}
+
+/* Diseño responsivo */
 @media (max-width: 900px) {
   .grid-hero {
     grid-template-columns: 1fr;
