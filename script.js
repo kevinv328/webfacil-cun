@@ -3,18 +3,19 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. MODO OSCURO / CLARO CON MEMORIA (localStorage)
   // =========================================================================
   const btnTema = document.getElementById("btn-tema");
-  const temaGuardado = localStorage.getItem("webfacil-tema");
+  if (btnTema) {
+    const temaGuardado = localStorage.getItem("webfacil-tema");
+    if (temaGuardado === "oscuro") {
+      document.body.classList.add("modo-oscuro");
+      btnTema.textContent = "☀️ Modo claro";
+    }
 
-  if (temaGuardado === "oscuro") {
-    document.body.classList.add("modo-oscuro");
-    btnTema.textContent = "☀️ Modo claro";
+    btnTema.addEventListener("click", () => {
+      const esOscuro = document.body.classList.toggle("modo-oscuro");
+      btnTema.textContent = esOscuro ? "☀️ Modo claro" : "🌙 Modo oscuro";
+      localStorage.setItem("webfacil-tema", esOscuro ? "oscuro" : "claro");
+    });
   }
-
-  btnTema.addEventListener("click", () => {
-    const esOscuro = document.body.classList.toggle("modo-oscuro");
-    btnTema.textContent = esOscuro ? "☀️ Modo claro" : "🌙 Modo oscuro";
-    localStorage.setItem("webfacil-tema", esOscuro ? "oscuro" : "claro");
-  });
 
   // =========================================================================
   // 2. BARRA DE PROGRESO DE LECTURA Y BOTÓN "VOLVER ARRIBA"
@@ -27,18 +28,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
     const porcentaje = alturaTotal > 0 ? (scrollActual / alturaTotal) * 100 : 0;
 
-    barraProgreso.style.width = `${porcentaje}%`;
+    if (barraProgreso) {
+      barraProgreso.style.width = `${porcentaje}%`;
+    }
 
-    if (scrollActual > 300) {
-      btnArriba.removeAttribute("hidden");
-    } else {
-      btnArriba.setAttribute("hidden", "");
+    if (btnArriba) {
+      if (scrollActual > 300) {
+        btnArriba.removeAttribute("hidden");
+      } else {
+        btnArriba.setAttribute("hidden", "");
+      }
     }
   });
 
-  btnArriba.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+  if (btnArriba) {
+    btnArriba.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
   // =========================================================================
   // 3. FILTROS DE MÓDULOS POR TECNOLOGÍA
@@ -74,9 +81,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function actualizarProgreso() {
     const completados = document.querySelectorAll(".btn-completar.activo").length;
-    const porcentaje = Math.round((completados / totalModulos) * 100);
-    textoProgreso.textContent = `${completados} de ${totalModulos} módulos completados (${porcentaje}%)`;
-    rellenoProgreso.style.width = `${porcentaje}%`;
+    const porcentaje = totalModulos > 0 ? Math.round((completados / totalModulos) * 100) : 0;
+    if (textoProgreso) {
+      textoProgreso.textContent = `${completados} de ${totalModulos} módulos completados (${porcentaje}%)`;
+    }
+    if (rellenoProgreso) {
+      rellenoProgreso.style.width = `${porcentaje}%`;
+    }
   }
 
   botonesCompletar.forEach((boton) => {
@@ -129,59 +140,63 @@ document.addEventListener("DOMContentLoaded", () => {
     pregunta3: "addEventListener"
   };
 
-  formulario.addEventListener("submit", (evento) => {
-    evento.preventDefault();
+  if (formulario && panelResultado) {
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
 
-    const nombre = document.getElementById("nombre-estudiante").value.trim();
-    const r1 = document.getElementById("pregunta-1").value;
-    const r2 = document.getElementById("pregunta-2").value;
-    const r3 = document.getElementById("pregunta-3").value;
+      const nombre = document.getElementById("nombre-estudiante").value.trim();
+      const r1 = document.getElementById("pregunta-1").value;
+      const r2 = document.getElementById("pregunta-2").value;
+      const r3 = document.getElementById("pregunta-3").value;
 
-    const errores = [];
-    if (nombre.length < 3) errores.push("Ingresa tu nombre completo (mínimo 3 caracteres).");
-    if (!r1) errores.push("Selecciona una respuesta para la Pregunta 1.");
-    if (!r2) errores.push("Selecciona una respuesta para la Pregunta 2.");
-    if (!r3) errores.push("Selecciona una respuesta para la Pregunta 3.");
+      const errores = [];
+      if (nombre.length < 3) errores.push("Ingresa tu nombre completo (mínimo 3 caracteres).");
+      if (!r1) errores.push("Selecciona una respuesta para la Pregunta 1.");
+      if (!r2) errores.push("Selecciona una respuesta para la Pregunta 2.");
+      if (!r3) errores.push("Selecciona una respuesta para la Pregunta 3.");
 
-    if (errores.length > 0) {
-      mostrarMensajeError(errores);
-      return;
+      if (errores.length > 0) {
+        mostrarMensajeError(errores);
+        return;
+      }
+
+      let aciertos = 0;
+      const retroalimentacion = [];
+
+      if (r1 === respuestasCorrectas.pregunta1) {
+        aciertos++;
+        retroalimentacion.push("Pregunta 1: Correcta. HTML5 define la estructura semántica del contenido.");
+      } else {
+        retroalimentacion.push("Pregunta 1: Incorrecta. La función principal de HTML5 es estructurar el contenido.");
+      }
+
+      if (r2 === respuestasCorrectas.pregunta2) {
+        aciertos++;
+        retroalimentacion.push("Pregunta 2: Correcta. El atributo 'for' vincula <label> con el 'id' del campo.");
+      } else {
+        retroalimentacion.push("Pregunta 2: Incorrecta. El atributo correcto es 'for'.");
+      }
+
+      if (r3 === respuestasCorrectas.pregunta3) {
+        aciertos++;
+        retroalimentacion.push("Pregunta 3: Correcta. addEventListener() permite gestionar eventos en el DOM.");
+      } else {
+        retroalimentacion.push("Pregunta 3: Incorrecta. El método adecuado es addEventListener().");
+      }
+
+      const notaFinal = ((aciertos / 3) * 5).toFixed(1);
+      mostrarResultadoFinal(nombre, aciertos, notaFinal, retroalimentacion);
+    });
+
+    if (btnReiniciar) {
+      btnReiniciar.addEventListener("click", () => {
+        formulario.reset();
+        panelResultado.setAttribute("hidden", "");
+        panelResultado.innerHTML = "";
+        panelResultado.className = "panel-resultado";
+      });
     }
-
-    let aciertos = 0;
-    const retroalimentacion = [];
-
-    if (r1 === respuestasCorrectas.pregunta1) {
-      aciertos++;
-      retroalimentacion.push("Pregunta 1: Correcta. HTML5 define la estructura semántica del contenido.");
-    } else {
-      retroalimentacion.push("Pregunta 1: Incorrecta. La función principal de HTML5 es estructurar el contenido.");
-    }
-
-    if (r2 === respuestasCorrectas.pregunta2) {
-      aciertos++;
-      retroalimentacion.push("Pregunta 2: Correcta. El atributo 'for' vincula <label> con el 'id' del campo.");
-    } else {
-      retroalimentacion.push("Pregunta 2: Incorrecta. El atributo correcto es 'for'.");
-    }
-
-    if (r3 === respuestasCorrectas.pregunta3) {
-      aciertos++;
-      retroalimentacion.push("Pregunta 3: Correcta. addEventListener() permite gestionar eventos en el DOM.");
-    } else {
-      retroalimentacion.push("Pregunta 3: Incorrecta. El método adecuado es addEventListener().");
-    }
-
-    const notaFinal = ((aciertos / 3) * 5).toFixed(1);
-    mostrarResultadoFinal(nombre, aciertos, notaFinal, retroalimentacion);
-  });
-
-  btnReiniciar.addEventListener("click", () => {
-    formulario.reset();
-    panelResultado.setAttribute("hidden", "");
-    panelResultado.innerHTML = "";
-    panelResultado.className = "panel-resultado";
-  });
+  }
 
   function mostrarMensajeError(listaErrores) {
     panelResultado.className = "panel-resultado error";
