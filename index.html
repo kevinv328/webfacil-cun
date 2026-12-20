@@ -333,28 +333,70 @@ boton.addEventListener("click", () => {
 
         <div class="grid-laboratorio">
           <div class="controles-lab">
-            <h3>Controles de prueba</h3>
-            <div class="grupo-control-lab">
-              <label for="lab-justify">1. Alineación horizontal (<code>justify-content</code>):</label>
-              <select id="lab-justify">
-                <option value="flex-start">flex-start (Izquierda)</option>
-                <option value="center" selected>center (Centrado)</option>
-                <option value="space-between">space-between (Separados)</option>
-                <option value="space-around">space-around (Uniforme)</option>
-                <option value="flex-end">flex-end (Derecha)</option>
-              </select>
+            <div class="cabecera-controles-lab">
+              <h3>Controles de prueba</h3>
+              <button type="button" id="lab-reset" class="btn-lab-mini" title="Volver a los valores iniciales">Restablecer</button>
             </div>
-            <div class="grupo-control-lab">
-              <label for="lab-radio">2. Redondeo (<code>border-radius</code>): <strong id="valor-radio">12px</strong></label>
-              <input type="range" id="lab-radio" min="0" max="40" value="12">
+
+            <div class="fila-controles-lab">
+              <div class="grupo-control-lab">
+                <label for="lab-direction">1. Dirección (<code>flex-direction</code>):</label>
+                <select id="lab-direction">
+                  <option value="row" selected>row (Fila horizontal)</option>
+                  <option value="column">column (Columna vertical)</option>
+                </select>
+              </div>
+              <div class="grupo-control-lab">
+                <label for="lab-justify">2. Alineación (<code>justify-content</code>):</label>
+                <select id="lab-justify">
+                  <option value="flex-start">flex-start (Inicio)</option>
+                  <option value="center" selected>center (Centrado)</option>
+                  <option value="space-between">space-between (Separados)</option>
+                  <option value="space-around">space-around (Uniforme)</option>
+                  <option value="flex-end">flex-end (Final)</option>
+                </select>
+              </div>
             </div>
-            <div class="grupo-control-lab">
-              <label for="lab-texto">3. Texto en vivo (<code>textContent</code>):</label>
-              <input type="text" id="lab-texto" value="Bloque Web" maxlength="18">
+
+            <div class="fila-controles-lab">
+              <div class="grupo-control-lab">
+                <label for="lab-gap">3. Separación (<code>gap</code>): <strong id="valor-gap">14px</strong></label>
+                <input type="range" id="lab-gap" min="4" max="36" value="14">
+              </div>
+              <div class="grupo-control-lab">
+                <label for="lab-radio">4. Redondeo (<code>border-radius</code>): <strong id="valor-radio">12px</strong></label>
+                <input type="range" id="lab-radio" min="0" max="40" value="12">
+              </div>
             </div>
+
+            <div class="fila-controles-lab">
+              <div class="grupo-control-lab">
+                <label for="lab-texto">5. Texto en vivo (<code>textContent</code>):</label>
+                <input type="text" id="lab-texto" value="Bloque Web" maxlength="16">
+              </div>
+              <div class="grupo-control-lab">
+                <label for="lab-tema-cajas">6. Estilo de color:</label>
+                <select id="lab-tema-cajas">
+                  <option value="azul" selected>Azul / Cian</option>
+                  <option value="violeta">Violeta / Índigo</option>
+                  <option value="esmeralda">Esmeralda / Teal</option>
+                  <option value="naranja">Naranja / Ámbar</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="acciones-dom-lab">
+              <button type="button" id="lab-agregar" class="btn-lab-accion">+ Agregar caja</button>
+              <button type="button" id="lab-quitar" class="btn-lab-accion">− Quitar caja</button>
+              <button type="button" id="lab-animar" class="btn-lab-accion" aria-pressed="false">✦ Animar cajas</button>
+            </div>
+
             <div class="codigo-lab-vivo">
-              <span>CSS aplicado ahora:</span>
-              <code id="lab-css-salida">display: flex; justify-content: center; border-radius: 12px;</code>
+              <div class="cabecera-codigo-lab">
+                <span>CSS aplicado ahora (<strong id="lab-contador-cajas">3</strong> cajas):</span>
+                <button type="button" id="lab-copiar-css" class="btn-copiar">Copiar CSS</button>
+              </div>
+              <code id="lab-css-salida">display: flex; flex-direction: row; justify-content: center; gap: 14px; border-radius: 12px;</code>
             </div>
           </div>
 

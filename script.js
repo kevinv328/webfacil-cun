@@ -238,31 +238,136 @@ document.addEventListener("DOMContentLoaded", () => {
   actualizarProgreso();
 
   // =========================================================================
-  // 6. LABORATORIO EN VIVO
+  // 6. LABORATORIO EN VIVO AMPLIADO (FLEXBOX + DOM + COLORES + ANIMACIÓN)
   // =========================================================================
+  const labDirection = document.getElementById("lab-direction");
   const labJustify = document.getElementById("lab-justify");
+  const labGap = document.getElementById("lab-gap");
   const labRadio = document.getElementById("lab-radio");
   const labTexto = document.getElementById("lab-texto");
+  const labTemaCajas = document.getElementById("lab-tema-cajas");
+  const valorGap = document.getElementById("valor-gap");
   const valorRadio = document.getElementById("valor-radio");
+  const contadorCajas = document.getElementById("lab-contador-cajas");
+  const btnLabAgregar = document.getElementById("lab-agregar");
+  const btnLabQuitar = document.getElementById("lab-quitar");
+  const btnLabAnimar = document.getElementById("lab-animar");
+  const btnLabReset = document.getElementById("lab-reset");
+  const btnLabCopiar = document.getElementById("lab-copiar-css");
   const contenedorLab = document.getElementById("contenedor-lab");
   const salidaCssLab = document.getElementById("lab-css-salida");
 
+  const paletasLab = {
+    azul: "linear-gradient(135deg, #2563eb, #0ea5e9)",
+    violeta: "linear-gradient(135deg, #7c3aed, #6366f1)",
+    esmeralda: "linear-gradient(135deg, #059669, #14b8a6)",
+    naranja: "linear-gradient(135deg, #ea580c, #f59e0b)"
+  };
+
+  let labAnimado = false;
+
   function actualizarLaboratorio() {
     if (!contenedorLab) return;
+    const direction = labDirection ? labDirection.value : "row";
     const justify = labJustify ? labJustify.value : "center";
+    const gap = labGap ? labGap.value : "14";
     const radio = labRadio ? labRadio.value : "12";
     const textoBase = labTexto && labTexto.value.trim() ? labTexto.value.trim() : "Bloque";
+    const tema = labTemaCajas ? labTemaCajas.value : "azul";
+    const fondoCaja = paletasLab[tema] || paletasLab.azul;
+
+    contenedorLab.style.flexDirection = direction;
     contenedorLab.style.justifyContent = justify;
+    contenedorLab.style.gap = `${gap}px`;
+
+    if (valorGap) valorGap.textContent = `${gap}px`;
     if (valorRadio) valorRadio.textContent = `${radio}px`;
-    contenedorLab.querySelectorAll(".caja-lab").forEach((caja, idx) => {
+
+    const cajas = contenedorLab.querySelectorAll(".caja-lab");
+    if (contadorCajas) contadorCajas.textContent = String(cajas.length);
+
+    cajas.forEach((caja, idx) => {
       caja.style.borderRadius = `${radio}px`;
+      caja.style.background = fondoCaja;
       caja.textContent = `${textoBase} ${idx + 1}`;
+      caja.classList.toggle("animada", labAnimado);
+      caja.style.animationDelay = `${idx * 0.15}s`;
     });
-    if (salidaCssLab) salidaCssLab.textContent = `display: flex; justify-content: ${justify}; border-radius: ${radio}px;`;
+
+    if (salidaCssLab) {
+      salidaCssLab.textContent = `display: flex; flex-direction: ${direction}; justify-content: ${justify}; gap: ${gap}px; border-radius: ${radio}px;`;
+    }
   }
+
+  if (labDirection) labDirection.addEventListener("change", actualizarLaboratorio);
   if (labJustify) labJustify.addEventListener("change", actualizarLaboratorio);
+  if (labGap) labGap.addEventListener("input", actualizarLaboratorio);
   if (labRadio) labRadio.addEventListener("input", actualizarLaboratorio);
   if (labTexto) labTexto.addEventListener("input", actualizarLaboratorio);
+  if (labTemaCajas) labTemaCajas.addEventListener("change", actualizarLaboratorio);
+
+  if (btnLabAgregar && contenedorLab) {
+    btnLabAgregar.addEventListener("click", () => {
+      if (contenedorLab.querySelectorAll(".caja-lab").length >= 6) return;
+      const nueva = document.createElement("div");
+      nueva.className = "caja-lab";
+      contenedorLab.appendChild(nueva);
+      actualizarLaboratorio();
+    });
+  }
+
+  if (btnLabQuitar && contenedorLab) {
+    btnLabQuitar.addEventListener("click", () => {
+      const cajas = contenedorLab.querySelectorAll(".caja-lab");
+      if (cajas.length <= 1) return;
+      cajas[cajas.length - 1].remove();
+      actualizarLaboratorio();
+    });
+  }
+
+  if (btnLabAnimar) {
+    btnLabAnimar.addEventListener("click", () => {
+      labAnimado = !labAnimado;
+      btnLabAnimar.classList.toggle("activo", labAnimado);
+      btnLabAnimar.setAttribute("aria-pressed", labAnimado ? "true" : "false");
+      btnLabAnimar.textContent = labAnimado ? "✦ Detener animación" : "✦ Animar cajas";
+      actualizarLaboratorio();
+    });
+  }
+
+  if (btnLabReset && contenedorLab) {
+    btnLabReset.addEventListener("click", () => {
+      if (labDirection) labDirection.value = "row";
+      if (labJustify) labJustify.value = "center";
+      if (labGap) labGap.value = "14";
+      if (labRadio) labRadio.value = "12";
+      if (labTexto) labTexto.value = "Bloque Web";
+      if (labTemaCajas) labTemaCajas.value = "azul";
+      labAnimado = false;
+      if (btnLabAnimar) {
+        btnLabAnimar.classList.remove("activo");
+        btnLabAnimar.setAttribute("aria-pressed", "false");
+        btnLabAnimar.textContent = "✦ Animar cajas";
+      }
+      contenedorLab.innerHTML = '<div class="caja-lab">Bloque Web 1</div><div class="caja-lab">Bloque Web 2</div><div class="caja-lab">Bloque Web 3</div>';
+      actualizarLaboratorio();
+    });
+  }
+
+  if (btnLabCopiar && salidaCssLab) {
+    btnLabCopiar.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(salidaCssLab.textContent.trim());
+        const orig = btnLabCopiar.textContent;
+        btnLabCopiar.textContent = "✓ Copiado";
+        setTimeout(() => { btnLabCopiar.textContent = orig; }, 1500);
+      } catch {
+        btnLabCopiar.textContent = "Copia manual";
+      }
+    });
+  }
+
+  actualizarLaboratorio();
 
   // =========================================================================
   // 7. EVALUACIÓN ALEATORIA (15 PREGUNTAS -> 4 AL AZAR)
