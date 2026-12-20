@@ -1,27 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
-  // 1. MODO OSCURO PREDETERMINADO CON MEMORIA (localStorage)
-  // =========================================================================
-  const btnTema = document.getElementById("btn-tema");
-  if (btnTema) {
-    const temaGuardado = localStorage.getItem("webfacil-tema");
-    if (temaGuardado === "claro") {
-      document.body.classList.remove("modo-oscuro");
-      btnTema.textContent = "🌙 Modo oscuro";
-    } else {
-      document.body.classList.add("modo-oscuro");
-      btnTema.textContent = "☀️ Modo claro";
-    }
-
-    btnTema.addEventListener("click", () => {
-      const esOscuro = document.body.classList.toggle("modo-oscuro");
-      btnTema.textContent = esOscuro ? "☀️ Modo claro" : "🌙 Modo oscuro";
-      localStorage.setItem("webfacil-tema", esOscuro ? "oscuro" : "claro");
-    });
-  }
-
-  // =========================================================================
-  // 2. BARRA DE PROGRESO DE LECTURA Y BOTÓN "VOLVER ARRIBA"
+  // 1. BARRA DE PROGRESO DE LECTURA Y BOTÓN "VOLVER ARRIBA"
   // =========================================================================
   const barraProgreso = document.getElementById("barra-progreso");
   const btnArriba = document.getElementById("btn-arriba");
@@ -49,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================================
-  // 3. FILTROS DE MÓDULOS POR TECNOLOGÍA
+  // 2. FILTROS DE MÓDULOS POR TECNOLOGÍA
   // =========================================================================
   const botonesFiltro = document.querySelectorAll(".btn-filtro");
   const tarjetasModulo = document.querySelectorAll(".tarjeta-modulo");
@@ -62,69 +41,191 @@ document.addEventListener("DOMContentLoaded", () => {
       const filtro = boton.getAttribute("data-filtro");
       tarjetasModulo.forEach((tarjeta) => {
         const categoria = tarjeta.getAttribute("data-categoria");
-        tarjeta.style.display = (filtro === "todos" || categoria === filtro) ? "block" : "none";
+        tarjeta.style.display = (filtro === "todos" || categoria === filtro) ? "flex" : "none";
       });
     });
   });
 
   // =========================================================================
-  // 4. PROGRESO DE ESTUDIO (MARCAR MÓDULOS COMPLETADOS)
+  // 3. PESTAÑAS INTERACTIVAS DENTRO DE CADA COLUMNA DE MÓDULO
+  // =========================================================================
+  tarjetasModulo.forEach((tarjeta) => {
+    const botonesTab = tarjeta.querySelectorAll(".tab-btn");
+    const panelesTab = tarjeta.querySelectorAll(".panel-tab");
+
+    botonesTab.forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const objetivo = boton.getAttribute("data-tab");
+
+        botonesTab.forEach((b) => {
+          b.classList.remove("activo");
+          b.setAttribute("aria-selected", "false");
+        });
+
+        panelesTab.forEach((panel) => {
+          panel.classList.remove("activo");
+          panel.setAttribute("hidden", "");
+        });
+
+        boton.classList.add("activo");
+        boton.setAttribute("aria-selected", "true");
+
+        const panelActivo = tarjeta.querySelector(`#${objetivo}`);
+        if (panelActivo) {
+          panelActivo.classList.add("activo");
+          panelActivo.removeAttribute("hidden");
+        }
+      });
+    });
+  });
+
+  // =========================================================================
+  // 4. BOTONES DE COPIAR CÓDIGO EN CADA MÓDULO
+  // =========================================================================
+  const botonesCopiar = document.querySelectorAll(".btn-copiar");
+  botonesCopiar.forEach((boton) => {
+    boton.addEventListener("click", async () => {
+      const idCodigo = boton.getAttribute("data-copiar");
+      const bloque = document.getElementById(idCodigo);
+      if (!bloque) return;
+
+      try {
+        await navigator.clipboard.writeText(bloque.textContent.trim());
+        const textoOriginal = boton.textContent;
+        boton.textContent = "✓ Copiado";
+        setTimeout(() => {
+          boton.textContent = textoOriginal;
+        }, 1600);
+      } catch {
+        boton.textContent = "Selecciona y copia";
+      }
+    });
+  });
+
+  // =========================================================================
+  // 5. MINI-RETOS INTERACTIVOS DENTRO DE CADA MÓDULO
+  // =========================================================================
+  const gruposReto = document.querySelectorAll(".opciones-reto");
+  gruposReto.forEach((grupo) => {
+    const respuestaCorrecta = grupo.getAttribute("data-respuesta");
+    const opciones = grupo.querySelectorAll(".btn-opcion-reto");
+    const feedback = grupo.parentElement.querySelector(".feedback-reto");
+
+    opciones.forEach((opcion) => {
+      opcion.addEventListener("click", () => {
+        opciones.forEach((btn) => btn.classList.remove("correcta", "incorrecta"));
+        const valor = opcion.getAttribute("data-valor");
+
+        if (valor === respuestaCorrecta) {
+          opcion.classList.add("correcta");
+          if (feedback) {
+            feedback.textContent = "¡Correcto! Dominas este concepto.";
+            feedback.style.color = "#34d399";
+          }
+        } else {
+          opcion.classList.add("incorrecta");
+          if (feedback) {
+            feedback.textContent = "Intenta de nuevo: revisa la pestaña Teoría.";
+            feedback.style.color = "#f87171";
+          }
+        }
+      });
+    });
+  });
+
+  // =========================================================================
+  // 6. PROGRESO DE ESTUDIO CON PERSISTENCIA (localStorage)
   // =========================================================================
   const botonesCompletar = document.querySelectorAll(".btn-completar");
   const textoProgreso = document.getElementById("texto-progreso");
   const rellenoProgreso = document.getElementById("relleno-progreso");
   const totalModulos = botonesCompletar.length;
 
+  let modulosGuardados = [];
+  try {
+    modulosGuardados = JSON.parse(localStorage.getItem("webfacil-progreso")) || [];
+  } catch {
+    modulosGuardados = [];
+  }
+
   function actualizarProgreso() {
-    const completados = document.querySelectorAll(".btn-completar.activo").length;
+    const activos = [];
+    botonesCompletar.forEach((btn) => {
+      if (btn.classList.contains("activo")) {
+        activos.push(btn.getAttribute("data-modulo"));
+      }
+    });
+
+    const completados = activos.length;
     const porcentaje = totalModulos > 0 ? Math.round((completados / totalModulos) * 100) : 0;
+
     if (textoProgreso) {
       textoProgreso.textContent = `${completados} de ${totalModulos} módulos completados (${porcentaje}%)`;
     }
     if (rellenoProgreso) {
       rellenoProgreso.style.width = `${porcentaje}%`;
     }
+    localStorage.setItem("webfacil-progreso", JSON.stringify(activos));
   }
 
   botonesCompletar.forEach((boton) => {
+    const idModulo = boton.getAttribute("data-modulo");
+    const tarjeta = boton.closest(".tarjeta-modulo");
+
+    if (modulosGuardados.includes(idModulo)) {
+      boton.classList.add("activo");
+      boton.setAttribute("aria-pressed", "true");
+      boton.textContent = "✓ Completado";
+      if (tarjeta) tarjeta.classList.add("completado");
+    }
+
     boton.addEventListener("click", () => {
       const activo = boton.classList.toggle("activo");
-      const tarjeta = boton.closest(".tarjeta-modulo");
-
       boton.setAttribute("aria-pressed", activo ? "true" : "false");
       boton.textContent = activo ? "✓ Completado" : "Marcar visto";
       if (tarjeta) tarjeta.classList.toggle("completado", activo);
-
       actualizarProgreso();
     });
   });
 
-  // =========================================================================
-  // 5. MOSTRAR U OCULTAR GUÍA AMPLIADA EN CADA MÓDULO
-  // =========================================================================
-  const botonesDetalle = document.querySelectorAll(".boton-detalle");
+  actualizarProgreso();
 
-  botonesDetalle.forEach((boton) => {
-    boton.addEventListener("click", () => {
-      const idObjetivo = boton.getAttribute("data-objetivo");
-      const panelDetalle = document.getElementById(idObjetivo);
-      if (!panelDetalle) return;
+  // =========================================================================
+  // 7. LABORATORIO INTERACTIVO EN VIVO (CSS + DOM)
+  // =========================================================================
+  const labJustify = document.getElementById("lab-justify");
+  const labRadio = document.getElementById("lab-radio");
+  const labTexto = document.getElementById("lab-texto");
+  const valorRadio = document.getElementById("valor-radio");
+  const contenedorLab = document.getElementById("contenedor-lab");
+  const salidaCssLab = document.getElementById("lab-css-salida");
 
-      const estaOculto = panelDetalle.hasAttribute("hidden");
-      if (estaOculto) {
-        panelDetalle.removeAttribute("hidden");
-        boton.setAttribute("aria-expanded", "true");
-        boton.textContent = "Ocultar guía ampliada";
-      } else {
-        panelDetalle.setAttribute("hidden", "");
-        boton.setAttribute("aria-expanded", "false");
-        boton.textContent = "Ver guía ampliada";
-      }
+  function actualizarLaboratorio() {
+    if (!contenedorLab) return;
+    const justify = labJustify ? labJustify.value : "center";
+    const radio = labRadio ? labRadio.value : "12";
+    const textoBase = labTexto && labTexto.value.trim() ? labTexto.value.trim() : "Bloque";
+
+    contenedorLab.style.justifyContent = justify;
+    if (valorRadio) valorRadio.textContent = `${radio}px`;
+
+    const cajas = contenedorLab.querySelectorAll(".caja-lab");
+    cajas.forEach((caja, idx) => {
+      caja.style.borderRadius = `${radio}px`;
+      caja.textContent = `${textoBase} ${idx + 1}`;
     });
-  });
+
+    if (salidaCssLab) {
+      salidaCssLab.textContent = `display: flex; justify-content: ${justify}; border-radius: ${radio}px;`;
+    }
+  }
+
+  if (labJustify) labJustify.addEventListener("change", actualizarLaboratorio);
+  if (labRadio) labRadio.addEventListener("input", actualizarLaboratorio);
+  if (labTexto) labTexto.addEventListener("input", actualizarLaboratorio);
 
   // =========================================================================
-  // 6. EVALUACIÓN ALEATORIA (BANCO DE 12 PREGUNTAS -> ELIGE 4 AL AZAR)
+  // 8. EVALUACIÓN ALEATORIA (BANCO DE 15 PREGUNTAS -> ELIGE 4 AL AZAR)
   // =========================================================================
   const bancoPreguntas = [
     {
@@ -168,6 +269,16 @@ document.addEventListener("DOMContentLoaded", () => {
       explicacion: "El atributo 'alt' describe la imagen para lectores de pantalla y motores de búsqueda."
     },
     {
+      texto: "¿Qué etiqueta agrupa visual y semánticamente campos relacionados dentro de un formulario?",
+      opciones: [
+        { valor: "fieldset", etiqueta: "<fieldset>" },
+        { valor: "article", etiqueta: "<article>" },
+        { valor: "header", etiqueta: "<header>" }
+      ],
+      correcta: "fieldset",
+      explicacion: "<fieldset> agrupa controles de formulario y suele acompañarse de <legend>."
+    },
+    {
       texto: "¿Qué propiedad de CSS permite crear cuadrículas de filas y columnas?",
       opciones: [
         { valor: "grid", etiqueta: "display: grid;" },
@@ -208,6 +319,16 @@ document.addEventListener("DOMContentLoaded", () => {
       explicacion: "box-sizing: border-box incluye el padding y el borde dentro del ancho definido."
     },
     {
+      texto: "¿Qué propiedad de Flexbox alinea los elementos horizontalmente en el eje principal?",
+      opciones: [
+        { valor: "justify-content", etiqueta: "justify-content" },
+        { valor: "text-decoration", etiqueta: "text-decoration" },
+        { valor: "font-weight", etiqueta: "font-weight" }
+      ],
+      correcta: "justify-content",
+      explicacion: "justify-content controla la distribución de los elementos a lo largo del eje principal."
+    },
+    {
       texto: "¿Qué método de JavaScript permite escuchar eventos como clics o envíos de formulario?",
       opciones: [
         { valor: "querySelector", etiqueta: "document.querySelector()" },
@@ -228,7 +349,7 @@ document.addEventListener("DOMContentLoaded", () => {
       explicacion: "preventDefault() detiene el envío tradicional para validar y mostrar resultados sin recargar."
     },
     {
-      texto: "¿Qué herramienta del navegador permite guardar el modo oscuro incluso al recargar?",
+      texto: "¿Qué herramienta del navegador permite guardar el progreso del estudiante al recargar?",
       opciones: [
         { valor: "localStorage", etiqueta: "localStorage" },
         { valor: "console.log", etiqueta: "console.log" },
@@ -246,6 +367,16 @@ document.addEventListener("DOMContentLoaded", () => {
       ],
       correcta: "toggle",
       explicacion: "classList.toggle() alterna una clase CSS con una sola línea de código."
+    },
+    {
+      texto: "¿Qué propiedad actualiza el texto interno de un elemento HTML de forma segura?",
+      opciones: [
+        { valor: "textContent", etiqueta: "elemento.textContent" },
+        { valor: "style.color", etiqueta: "elemento.style.color" },
+        { valor: "href", etiqueta: "elemento.href" }
+      ],
+      correcta: "textContent",
+      explicacion: "textContent cambia el texto plano de un elemento sin interpretar etiquetas HTML."
     }
   ];
 
@@ -288,7 +419,6 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  // Cargar 4 preguntas al azar al abrir la web
   cargarPreguntasAleatorias();
 
   if (formulario && panelResultado) {
