@@ -16,44 +16,17 @@
       <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.18"/>
     </linearGradient>
   </defs>
-
   <rect width="1440" height="900" fill="url(#bg-ondas)"/>
-
-  <!-- Onda 1 lenta -->
   <path fill="url(#onda-1)">
     <animate attributeName="d" dur="22s" repeatCount="indefinite"
-      values="
-        M0,320 C320,240 580,410 920,330 C1180,270 1320,360 1440,310 L1440,900 L0,900 Z;
-        M0,360 C360,420 620,250 960,340 C1200,400 1340,280 1440,340 L1440,900 L0,900 Z;
-        M0,320 C320,240 580,410 920,330 C1180,270 1320,360 1440,310 L1440,900 L0,900 Z
-      "/>
+      values="M0,320 C320,240 580,410 920,330 C1180,270 1320,360 1440,310 L1440,900 L0,900 Z;
+              M0,360 C360,420 620,250 960,340 C1200,400 1340,280 1440,340 L1440,900 L0,900 Z;
+              M0,320 C320,240 580,410 920,330 C1180,270 1320,360 1440,310 L1440,900 L0,900 Z"/>
   </path>
-
-  <!-- Onda 2 lenta en contrafase -->
   <path fill="url(#onda-2)">
     <animate attributeName="d" dur="28s" repeatCount="indefinite"
-      values="
-        M0,520 C380,600 720,440 1080,530 C1260,575 1380,490 1440,510 L1440,900 L0,900 Z;
-        M0,480 C340,420 700,590 1040,490 C1240,440 1360,550 1440,500 L1440,900 L0,900 Z;
-        M0,520 C380,600 720,440 1080,530 C1260,575 1380,490 1440,510 L1440,900 L0,900 Z
-      "/>
-  </path>
-
-  <!-- Líneas sutiles flotantes -->
-  <path fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.5">
-    <animate attributeName="d" dur="24s" repeatCount="indefinite"
-      values="
-        M0,220 C420,160 840,290 1440,200;
-        M0,250 C460,310 880,150 1440,240;
-        M0,220 C420,160 840,290 1440,200
-      "/>
-  </path>
-  <path fill="none" stroke="#14b8a6" stroke-opacity="0.14" stroke-width="1.5">
-    <animate attributeName="d" dur="30s" repeatCount="indefinite"
-      values="
-        M0,670 C480,740 960,590 1440,680;
-        M0,640 C440,580 920,730 1440,650;
-        M0,670 C480,740 960,590 1440,680
-      "/>
+      values="M0,520 C380,600 720,440 1080,530 C1260,575 1380,490 1440,510 L1440,900 L0,900 Z;
+              M0,480 C340,420 700,590 1040,490 C1240,440 1360,550 1440,500 L1440,900 L0,900 Z;
+              M0,520 C380,600 720,440 1080,530 C1260,575 1380,490 1440,510 L1440,900 L0,900 Z"/>
   </path>
 </svg>
