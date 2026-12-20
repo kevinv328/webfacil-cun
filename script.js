@@ -1,7 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // =========================================================================
-  // 1. SELECTOR DE FONDO ANIMADO TRANQUILO EN LA BARRA SUPERIOR
-  // =========================================================================
+  // 1. Selector de fondo animado tranquilo
   const btnFondo = document.getElementById("btn-fondo");
   const imgFondo = document.getElementById("fondo-animado-img");
   const fondosDisponibles = [
@@ -15,11 +13,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (indiceFondo < 0 || indiceFondo >= fondosDisponibles.length) indiceFondo = 0;
 
   function aplicarFondo(indice) {
-    const seleccionado = fondosDisponibles[indice];
-    if (btnFondo) btnFondo.textContent = `Fondo: ${seleccionado.nombre}`;
+    const sel = fondosDisponibles[indice];
+    if (btnFondo) btnFondo.textContent = `Fondo: ${sel.nombre}`;
     if (imgFondo) {
-      if (seleccionado.archivo) {
-        imgFondo.src = seleccionado.archivo;
+      if (sel.archivo) {
+        imgFondo.src = sel.archivo;
         imgFondo.style.opacity = "0.92";
       } else {
         imgFondo.style.opacity = "0";
@@ -27,7 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     localStorage.setItem("webfacil-fondo-idx", String(indice));
   }
-
   aplicarFondo(indiceFondo);
 
   if (btnFondo) {
@@ -37,12 +34,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // =========================================================================
-  // 2. BUSCADOR RÁPIDO INTERACTIVO EN LA BARRA SUPERIOR
-  // =========================================================================
+  // 2. Buscador rápido en la barra superior
   const buscadorInput = document.getElementById("buscador-rapido");
   const listaResultados = document.getElementById("resultados-busqueda");
-
   const indiceTemas = [
     { titulo: "HTML5 Semántico (Teoría)", etiqueta: "Módulo 1", destino: "#modulos", tab: "html-teoria" },
     { titulo: "Etiquetas HTML5 clave", etiqueta: "Módulo 1", destino: "#modulos", tab: "html-guia" },
@@ -58,8 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
     { titulo: "Mini-reto JavaScript", etiqueta: "Reto", destino: "#modulos", tab: "js-reto" },
     { titulo: "Laboratorio Flexbox en vivo", etiqueta: "Práctica", destino: "#laboratorio" },
     { titulo: "Autoevaluación aleatoria", etiqueta: "Quiz", destino: "#autoevaluacion" },
-    { titulo: "Equipo de Desarrollo (Autores)", etiqueta: "Grupo", destino: "#autores" },
-    { titulo: "Recursos oficiales (MDN / W3C)", etiqueta: "Enlaces", destino: "#recursos" }
+    { titulo: "Guía rápida y preguntas clave", etiqueta: "FAQ", destino: "#faq" },
+    { titulo: "Equipo de Desarrollo (Autores)", etiqueta: "Grupo", destino: "#autores" }
   ];
 
   if (buscadorInput && listaResultados) {
@@ -70,28 +64,15 @@ document.addEventListener("DOMContentLoaded", () => {
         listaResultados.innerHTML = "";
         return;
       }
-
       const coincidencias = indiceTemas
-        .filter((item) =>
-          item.titulo.toLowerCase().includes(consulta) ||
-          item.etiqueta.toLowerCase().includes(consulta)
-        )
+        .filter((item) => item.titulo.toLowerCase().includes(consulta) || item.etiqueta.toLowerCase().includes(consulta))
         .slice(0, 6);
 
       if (coincidencias.length === 0) {
         listaResultados.innerHTML = `<li><button type="button" disabled>Sin resultados para "${consulta}"</button></li>`;
       } else {
         listaResultados.innerHTML = coincidencias
-          .map(
-            (item, i) => `
-              <li>
-                <button type="button" data-idx="${i}">
-                  <span>${item.titulo}</span>
-                  <span class="etiqueta-res">${item.etiqueta}</span>
-                </button>
-              </li>
-            `
-          )
+          .map((item, i) => `<li><button type="button" data-idx="${i}"><span>${item.titulo}</span><span class="etiqueta-res">${item.etiqueta}</span></button></li>`)
           .join("");
 
         listaResultados.querySelectorAll("button[data-idx]").forEach((btn) => {
@@ -99,33 +80,26 @@ document.addEventListener("DOMContentLoaded", () => {
             const item = coincidencias[Number(btn.getAttribute("data-idx"))];
             const seccion = document.querySelector(item.destino);
             if (seccion) seccion.scrollIntoView({ behavior: "smooth" });
-
             if (item.tab) {
               const btnTodos = document.querySelector('.btn-filtro[data-filtro="todos"]');
               if (btnTodos) btnTodos.click();
               const btnTab = document.querySelector(`.tab-btn[data-tab="${item.tab}"]`);
               if (btnTab) btnTab.click();
             }
-
             buscadorInput.value = "";
             listaResultados.setAttribute("hidden", "");
           });
         });
       }
-
       listaResultados.removeAttribute("hidden");
     });
 
     document.addEventListener("click", (e) => {
-      if (!e.target.closest(".buscador-nav")) {
-        listaResultados.setAttribute("hidden", "");
-      }
+      if (!e.target.closest(".buscador-nav")) listaResultados.setAttribute("hidden", "");
     });
   }
 
-  // =========================================================================
-  // 3. BARRA DE LECTURA, SCROLL-SPY DEL MENÚ Y BOTÓN "VOLVER ARRIBA"
-  // =========================================================================
+  // 3. Barra de lectura, Scroll-Spy y botón volver arriba
   const barraProgreso = document.getElementById("barra-progreso");
   const btnArriba = document.getElementById("btn-arriba");
   const navLinks = document.querySelectorAll(".nav-link");
@@ -137,190 +111,120 @@ document.addEventListener("DOMContentLoaded", () => {
     const porcentaje = alturaTotal > 0 ? (scrollActual / alturaTotal) * 100 : 0;
 
     if (barraProgreso) barraProgreso.style.width = `${porcentaje}%`;
-
     if (btnArriba) {
-      if (scrollActual > 300) {
-        btnArriba.removeAttribute("hidden");
-      } else {
-        btnArriba.setAttribute("hidden", "");
-      }
+      if (scrollActual > 300) btnArriba.removeAttribute("hidden");
+      else btnArriba.setAttribute("hidden", "");
     }
 
-    // Resaltar enlace activo según la sección visible
     let seccionActual = "inicio";
     secciones.forEach((sec) => {
-      const top = sec.offsetTop - 140;
-      if (scrollActual >= top) {
-        seccionActual = sec.getAttribute("id");
-      }
+      if (scrollActual >= sec.offsetTop - 140) seccionActual = sec.getAttribute("id");
     });
-
     navLinks.forEach((link) => {
-      const esActual = link.getAttribute("href") === `#${seccionActual}`;
-      link.classList.toggle("activo", esActual);
+      link.classList.toggle("activo", link.getAttribute("href") === `#${seccionActual}`);
     });
   });
 
   if (btnArriba) {
-    btnArriba.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    btnArriba.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 
-  // =========================================================================
-  // 4. FILTROS DE MÓDULOS POR TECNOLOGÍA
-  // =========================================================================
+  // 4. Filtros de módulos
   const botonesFiltro = document.querySelectorAll(".btn-filtro");
   const tarjetasModulo = document.querySelectorAll(".tarjeta-modulo");
-
   botonesFiltro.forEach((boton) => {
     boton.addEventListener("click", () => {
       botonesFiltro.forEach((b) => b.classList.remove("activo"));
       boton.classList.add("activo");
-
       const filtro = boton.getAttribute("data-filtro");
       tarjetasModulo.forEach((tarjeta) => {
-        const categoria = tarjeta.getAttribute("data-categoria");
-        tarjeta.style.display = (filtro === "todos" || categoria === filtro) ? "flex" : "none";
+        tarjeta.style.display = (filtro === "todos" || tarjeta.getAttribute("data-categoria") === filtro) ? "flex" : "none";
       });
     });
   });
 
-  // =========================================================================
-  // 5. PESTAÑAS INTERACTIVAS DENTRO DE CADA COLUMNA DE MÓDULO
-  // =========================================================================
+  // 5. Pestañas dentro de cada módulo
   tarjetasModulo.forEach((tarjeta) => {
     const botonesTab = tarjeta.querySelectorAll(".tab-btn");
     const panelesTab = tarjeta.querySelectorAll(".panel-tab");
-
     botonesTab.forEach((boton) => {
       boton.addEventListener("click", () => {
         const objetivo = boton.getAttribute("data-tab");
-
-        botonesTab.forEach((b) => {
-          b.classList.remove("activo");
-          b.setAttribute("aria-selected", "false");
-        });
-
-        panelesTab.forEach((panel) => {
-          panel.classList.remove("activo");
-          panel.setAttribute("hidden", "");
-        });
-
+        botonesTab.forEach((b) => { b.classList.remove("activo"); b.setAttribute("aria-selected", "false"); });
+        panelesTab.forEach((p) => { p.classList.remove("activo"); p.setAttribute("hidden", ""); });
         boton.classList.add("activo");
         boton.setAttribute("aria-selected", "true");
-
         const panelActivo = tarjeta.querySelector(`#${objetivo}`);
-        if (panelActivo) {
-          panelActivo.classList.add("activo");
-          panelActivo.removeAttribute("hidden");
-        }
+        if (panelActivo) { panelActivo.classList.add("activo"); panelActivo.removeAttribute("hidden"); }
       });
     });
   });
 
-  // =========================================================================
-  // 6. BOTONES DE COPIAR CÓDIGO EN CADA MÓDULO
-  // =========================================================================
+  // 6. Copiar código
   document.querySelectorAll(".btn-copiar").forEach((boton) => {
     boton.addEventListener("click", async () => {
-      const idCodigo = boton.getAttribute("data-copiar");
-      const bloque = document.getElementById(idCodigo);
+      const bloque = document.getElementById(boton.getAttribute("data-copiar"));
       if (!bloque) return;
-
       try {
         await navigator.clipboard.writeText(bloque.textContent.trim());
-        const textoOriginal = boton.textContent;
+        const original = boton.textContent;
         boton.textContent = "✓ Copiado";
-        setTimeout(() => {
-          boton.textContent = textoOriginal;
-        }, 1600);
+        setTimeout(() => { boton.textContent = original; }, 1600);
       } catch {
-        boton.textContent = "Selecciona y copia";
+        boton.textContent = "Copia manual";
       }
     });
   });
 
-  // =========================================================================
-  // 7. MINI-RETOS INTERACTIVOS DENTRO DE CADA MÓDULO
-  // =========================================================================
+  // 7. Mini-retos en cada módulo
   document.querySelectorAll(".opciones-reto").forEach((grupo) => {
-    const respuestaCorrecta = grupo.getAttribute("data-respuesta");
+    const correcta = grupo.getAttribute("data-respuesta");
     const opciones = grupo.querySelectorAll(".btn-opcion-reto");
     const feedback = grupo.parentElement.querySelector(".feedback-reto");
-
     opciones.forEach((opcion) => {
       opcion.addEventListener("click", () => {
-        opciones.forEach((btn) => btn.classList.remove("correcta", "incorrecta"));
-        const valor = opcion.getAttribute("data-valor");
-
-        if (valor === respuestaCorrecta) {
+        opciones.forEach((b) => b.classList.remove("correcta", "incorrecta"));
+        if (opcion.getAttribute("data-valor") === correcta) {
           opcion.classList.add("correcta");
-          if (feedback) {
-            feedback.textContent = "¡Correcto! Dominas este concepto.";
-            feedback.style.color = "#34d399";
-          }
+          if (feedback) { feedback.textContent = "¡Correcto! Dominas este concepto."; feedback.style.color = "#34d399"; }
         } else {
           opcion.classList.add("incorrecta");
-          if (feedback) {
-            feedback.textContent = "Intenta de nuevo: revisa la pestaña Teoría.";
-            feedback.style.color = "#f87171";
-          }
+          if (feedback) { feedback.textContent = "Intenta de nuevo: revisa la pestaña Teoría."; feedback.style.color = "#f87171"; }
         }
       });
     });
   });
 
-  // =========================================================================
-  // 8. PROGRESO DE ESTUDIO CON PERSISTENCIA (Y BADGE EN LA BARRA SUPERIOR)
-  // =========================================================================
+  // 8. Progreso guardado (localStorage)
   const botonesCompletar = document.querySelectorAll(".btn-completar");
   const textoProgreso = document.getElementById("texto-progreso");
   const textoProgresoNav = document.getElementById("texto-progreso-nav");
   const rellenoProgreso = document.getElementById("relleno-progreso");
   const totalModulos = botonesCompletar.length;
 
-  let modulosGuardados = [];
-  try {
-    modulosGuardados = JSON.parse(localStorage.getItem("webfacil-progreso")) || [];
-  } catch {
-    modulosGuardados = [];
-  }
+  let guardados = [];
+  try { guardados = JSON.parse(localStorage.getItem("webfacil-progreso")) || []; } catch { guardados = []; }
 
   function actualizarProgreso() {
     const activos = [];
-    botonesCompletar.forEach((btn) => {
-      if (btn.classList.contains("activo")) {
-        activos.push(btn.getAttribute("data-modulo"));
-      }
-    });
-
+    botonesCompletar.forEach((btn) => { if (btn.classList.contains("activo")) activos.push(btn.getAttribute("data-modulo")); });
     const completados = activos.length;
-    const porcentaje = totalModulos > 0 ? Math.round((completados / totalModulos) * 100) : 0;
-
-    if (textoProgreso) {
-      textoProgreso.textContent = `${completados} de ${totalModulos} módulos completados (${porcentaje}%)`;
-    }
-    if (textoProgresoNav) {
-      textoProgresoNav.textContent = `${completados}/${totalModulos}`;
-    }
-    if (rellenoProgreso) {
-      rellenoProgreso.style.width = `${porcentaje}%`;
-    }
+    const pct = totalModulos > 0 ? Math.round((completados / totalModulos) * 100) : 0;
+    if (textoProgreso) textoProgreso.textContent = `${completados} de ${totalModulos} módulos completados (${pct}%)`;
+    if (textoProgresoNav) textoProgresoNav.textContent = `${completados}/${totalModulos}`;
+    if (rellenoProgreso) rellenoProgreso.style.width = `${pct}%`;
     localStorage.setItem("webfacil-progreso", JSON.stringify(activos));
   }
 
   botonesCompletar.forEach((boton) => {
-    const idModulo = boton.getAttribute("data-modulo");
+    const id = boton.getAttribute("data-modulo");
     const tarjeta = boton.closest(".tarjeta-modulo");
-
-    if (modulosGuardados.includes(idModulo)) {
+    if (guardados.includes(id)) {
       boton.classList.add("activo");
       boton.setAttribute("aria-pressed", "true");
       boton.textContent = "✓ Completado";
       if (tarjeta) tarjeta.classList.add("completado");
     }
-
     boton.addEventListener("click", () => {
       const activo = boton.classList.toggle("activo");
       boton.setAttribute("aria-pressed", activo ? "true" : "false");
@@ -329,12 +233,9 @@ document.addEventListener("DOMContentLoaded", () => {
       actualizarProgreso();
     });
   });
-
   actualizarProgreso();
 
-  // =========================================================================
-  // 9. LABORATORIO INTERACTIVO EN VIVO (CSS + DOM)
-  // =========================================================================
+  // 9. Laboratorio en vivo
   const labJustify = document.getElementById("lab-justify");
   const labRadio = document.getElementById("lab-radio");
   const labTexto = document.getElementById("lab-texto");
@@ -347,46 +248,98 @@ document.addEventListener("DOMContentLoaded", () => {
     const justify = labJustify ? labJustify.value : "center";
     const radio = labRadio ? labRadio.value : "12";
     const textoBase = labTexto && labTexto.value.trim() ? labTexto.value.trim() : "Bloque";
-
     contenedorLab.style.justifyContent = justify;
     if (valorRadio) valorRadio.textContent = `${radio}px`;
-
     contenedorLab.querySelectorAll(".caja-lab").forEach((caja, idx) => {
       caja.style.borderRadius = `${radio}px`;
       caja.textContent = `${textoBase} ${idx + 1}`;
     });
-
-    if (salidaCssLab) {
-      salidaCssLab.textContent = `display: flex; justify-content: ${justify}; border-radius: ${radio}px;`;
-    }
+    if (salidaCssLab) salidaCssLab.textContent = `display: flex; justify-content: ${justify}; border-radius: ${radio}px;`;
   }
-
   if (labJustify) labJustify.addEventListener("change", actualizarLaboratorio);
   if (labRadio) labRadio.addEventListener("input", actualizarLaboratorio);
   if (labTexto) labTexto.addEventListener("input", actualizarLaboratorio);
 
-  // =========================================================================
-  // 10. EVALUACIÓN ALEATORIA (BANCO DE 15 PREGUNTAS -> ELIGE 4 AL AZAR)
-  // =========================================================================
+  // 10. Evaluación aleatoria (15 preguntas -> 4 al azar)
   const bancoPreguntas = [
-    {
-      texto: "¿Cuál es la función principal de HTML5 en una página web?",
-      opciones: [
-        { valor: "estilos", etiqueta: "Definir colores, márgenes y animaciones visuales" },
-        { valor: "estructura", etiqueta: "Estructurar el contenido y la semántica del documento" },
-        { valor: "servidor", etiqueta: "Administrar bases de datos en el servidor" }
-      ],
-      correcta: "estructura",
-      explicacion: "HTML5 define la estructura y el significado semántico del contenido."
-    },
-    {
-      texto: "¿Qué atributo vincula una etiqueta <label> con el identificador de un campo?",
-      opciones: [
-        { valor: "for", etiqueta: "El atributo for" },
-        { valor: "href", etiqueta: "El atributo href" },
-        { valor: "src", etiqueta: "El atributo src" }
-      ],
-      correcta: "for",
-      explicacion: "El atributo 'for' enlaza <label> con el 'id' del campo correspondiente."
-    },
-    {
+    { texto: "¿Cuál es la función principal de HTML5 en una página web?", opciones: [{ valor: "estilos", etiqueta: "Definir colores, márgenes y animaciones" }, { valor: "estructura", etiqueta: "Estructurar el contenido y la semántica del documento" }, { valor: "servidor", etiqueta: "Administrar bases de datos en el servidor" }], correcta: "estructura", explicacion: "HTML5 define la estructura y el significado semántico del contenido." },
+    { texto: "¿Qué atributo vincula una etiqueta <label> con el identificador de un campo?", opciones: [{ valor: "for", etiqueta: "El atributo for" }, { valor: "href", etiqueta: "El atributo href" }, { valor: "src", etiqueta: "El atributo src" }], correcta: "for", explicacion: "El atributo 'for' enlaza <label> con el 'id' del campo." },
+    { texto: "¿Qué etiqueta HTML5 es la más adecuada para el menú principal de navegación?", opciones: [{ valor: "nav", etiqueta: "<nav>" }, { valor: "footer", etiqueta: "<footer>" }, { valor: "span", etiqueta: "<span>" }], correcta: "nav", explicacion: "<nav> identifica de forma semántica los bloques de navegación." },
+    { texto: "¿Para qué sirve el atributo 'alt' en una etiqueta <img>?", opciones: [{ valor: "altura", etiqueta: "Definir la altura exacta en píxeles" }, { valor: "accesibilidad", etiqueta: "Ofrecer texto alternativo para accesibilidad y si falla la imagen" }, { valor: "enlace", etiqueta: "Convertir la imagen en un enlace externo" }], correcta: "accesibilidad", explicacion: "El atributo 'alt' describe la imagen para accesibilidad y SEO." },
+    { texto: "¿Qué etiqueta agrupa campos relacionados dentro de un formulario?", opciones: [{ valor: "fieldset", etiqueta: "<fieldset>" }, { valor: "article", etiqueta: "<article>" }, { valor: "header", etiqueta: "<header>" }], correcta: "fieldset", explicacion: "<fieldset> agrupa controles de formulario junto con <legend>." },
+    { texto: "¿Qué propiedad de CSS permite crear cuadrículas de filas y columnas?", opciones: [{ valor: "grid", etiqueta: "display: grid;" }, { valor: "block", etiqueta: "display: block;" }, { valor: "float", etiqueta: "float: center;" }], correcta: "grid", explicacion: "CSS Grid (display: grid) organiza elementos en filas y columnas." },
+    { texto: "¿Qué regla de CSS adapta el diseño a celulares y tabletas?", opciones: [{ valor: "media", etiqueta: "@media" }, { valor: "import", etiqueta: "@import" }, { valor: "font", etiqueta: "@font-face" }], correcta: "media", explicacion: "Las consultas de medios (@media) aplican estilos según el ancho de pantalla." },
+    { texto: "¿Dónde se declaran habitualmente las variables globales de color en CSS?", opciones: [{ valor: "root", etiqueta: "Dentro del selector :root" }, { valor: "head", etiqueta: "Dentro de la etiqueta <head>" }, { valor: "script", etiqueta: "Dentro de script.js" }], correcta: "root", explicacion: "El selector :root define variables CSS reutilizables en todo el documento." },
+    { texto: "¿Qué valor de 'box-sizing' evita que el padding y el borde aumenten el ancho total?", opciones: [{ valor: "border-box", etiqueta: "border-box" }, { valor: "content-box", etiqueta: "content-box" }, { valor: "auto-box", etiqueta: "auto-box" }], correcta: "border-box", explicacion: "box-sizing: border-box incluye padding y borde dentro del ancho definido." },
+    { texto: "¿Qué propiedad de Flexbox alinea los elementos horizontalmente en el eje principal?", opciones: [{ valor: "justify-content", etiqueta: "justify-content" }, { valor: "text-decoration", etiqueta: "text-decoration" }, { valor: "font-weight", etiqueta: "font-weight" }], correcta: "justify-content", explicacion: "justify-content controla la distribución en el eje principal." },
+    { texto: "¿Qué método de JavaScript permite escuchar eventos como clics o envíos?", opciones: [{ valor: "querySelector", etiqueta: "document.querySelector()" }, { valor: "addEventListener", etiqueta: "elemento.addEventListener()" }, { valor: "parseInt", etiqueta: "Number.parseInt()" }], correcta: "addEventListener", explicacion: "addEventListener() asocia funciones a eventos del usuario en el DOM." },
+    { texto: "¿Para qué sirve evento.preventDefault() al enviar un formulario?", opciones: [{ valor: "recargar", etiqueta: "Evitar que la página se recargue automáticamente" }, { valor: "borrar", etiqueta: "Borrar todos los archivos del proyecto" }, { valor: "cerrar", etiqueta: "Cerrar la pestaña del navegador" }], correcta: "recargar", explicacion: "preventDefault() detiene el envío tradicional para validar sin recargar." },
+    { texto: "¿Qué herramienta del navegador guarda el progreso del estudiante al recargar?", opciones: [{ valor: "localStorage", etiqueta: "localStorage" }, { valor: "console.log", etiqueta: "console.log" }, { valor: "Math.random", etiqueta: "Math.random" }], correcta: "localStorage", explicacion: "localStorage almacena pares clave-valor de forma persistente." },
+    { texto: "¿Qué método de classList agrega una clase si no existe y la quita si ya existe?", opciones: [{ valor: "toggle", etiqueta: "classList.toggle()" }, { valor: "push", etiqueta: "classList.push()" }, { valor: "split", etiqueta: "classList.split()" }], correcta: "toggle", explicacion: "classList.toggle() alterna una clase CSS con una sola línea." },
+    { texto: "¿Qué propiedad actualiza el texto interno de un elemento HTML de forma segura?", opciones: [{ valor: "textContent", etiqueta: "elemento.textContent" }, { valor: "style.color", etiqueta: "elemento.style.color" }, { valor: "href", etiqueta: "elemento.href" }], correcta: "textContent", explicacion: "textContent cambia el texto plano sin interpretar etiquetas HTML." }
+  ];
+
+  const formulario = document.getElementById("form-evaluacion");
+  const contenedorPreguntas = document.getElementById("contenedor-preguntas");
+  const panelResultado = document.getElementById("panel-resultado");
+  const btnReiniciar = document.getElementById("btn-reiniciar");
+  let preguntasActuales = [];
+
+  function mezclar(lista) {
+    const copia = [...lista];
+    for (let i = copia.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+  }
+
+  function cargarPreguntasAleatorias() {
+    if (!contenedorPreguntas) return;
+    preguntasActuales = mezclar(bancoPreguntas).slice(0, 4);
+    contenedorPreguntas.innerHTML = preguntasActuales.map((p, idx) => {
+      const ops = mezclar(p.opciones).map((o) => `<option value="${o.valor}">${o.etiqueta}</option>`).join("");
+      return `<div class="campo"><label for="pregunta-${idx}">Pregunta ${idx + 1}: ${p.texto}</label><select id="pregunta-${idx}" name="pregunta${idx}" required><option value="">-- Selecciona una respuesta --</option>${ops}</select></div>`;
+    }).join("");
+  }
+  cargarPreguntasAleatorias();
+
+  if (formulario && panelResultado) {
+    formulario.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre-estudiante").value.trim();
+      const errores = [];
+      if (nombre.length < 3) errores.push("Ingresa tu nombre completo (mínimo 3 caracteres).");
+      const respuestas = preguntasActuales.map((_, idx) => {
+        const val = document.getElementById(`pregunta-${idx}`).value;
+        if (!val) errores.push(`Selecciona una respuesta para la Pregunta ${idx + 1}.`);
+        return val;
+      });
+      if (errores.length > 0) {
+        panelResultado.className = "panel-resultado error";
+        panelResultado.removeAttribute("hidden");
+        panelResultado.innerHTML = `<strong>Por favor corrige los siguientes campos:</strong><ul>${errores.map((err) => `<li>${err}</li>`).join("")}</ul>`;
+        return;
+      }
+      let aciertos = 0;
+      const detalles = preguntasActuales.map((p, idx) => {
+        if (respuestas[idx] === p.correcta) { aciertos++; return `Pregunta ${idx + 1}: Correcta. ${p.explicacion}`; }
+        return `Pregunta ${idx + 1}: Incorrecta. ${p.explicacion}`;
+      });
+      const nota = ((aciertos / preguntasActuales.length) * 5).toFixed(1);
+      panelResultado.className = "panel-resultado exito";
+      panelResultado.removeAttribute("hidden");
+      panelResultado.innerHTML = `<strong>Resultado de ${nombre}: ${aciertos} de ${preguntasActuales.length} aciertos (Nota: ${nota} / 5.0)</strong><ul>${detalles.map((d) => `<li>${d}</li>`).join("")}</ul>`;
+    });
+
+    if (btnReiniciar) {
+      btnReiniciar.addEventListener("click", () => {
+        formulario.reset();
+        cargarPreguntasAleatorias();
+        panelResultado.setAttribute("hidden", "");
+        panelResultado.innerHTML = "";
+        panelResultado.className = "panel-resultado";
+      });
+    }
+  }
+});
