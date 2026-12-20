@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="orbe-azul" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbe-cian" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbe-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1440" height="900" fill="#090d16"/>
+
+  <circle cx="320" cy="260" r="380" fill="url(#orbe-azul)">
+    <animate attributeName="cx" values="320;520;320" dur="26s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="260;340;260" dur="22s" repeatCount="indefinite"/>
+  </circle>
+
+  <circle cx="1120" cy="300" r="420" fill="url(#orbe-cian)">
+    <animate attributeName="cx" values="1120;940;1120" dur="30s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="300;440;300" dur="24s" repeatCount="indefinite"/>
+  </circle>
+
+  <circle cx="720" cy="740" r="360" fill="url(#orbe-indigo)">
+    <animate attributeName="cx" values="720;860;620;720" dur="28s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="740;640;740" dur="20s" repeatCount="indefinite"/>
+  </circle>
+</svg>
