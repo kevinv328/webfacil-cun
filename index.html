@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="WebFácil CUN: Guía práctica de estudio, laboratorio en vivo y evaluación aleatoria de HTML5, CSS3 y JavaScript.">
+  <meta name="description" content="WebFácil CUN: Guía práctica de estudio, laboratorio en vivo, evaluación aleatoria y minijuego arcade sobre HTML5, CSS3 y JavaScript.">
   <title>WebFácil CUN | Guía Práctica de Desarrollo Web</title>
   <link rel="icon" type="image/svg+xml" href="imagenes/logo-webfacil.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Fondo animado cambiante + figuras geométricas suaves -->
+  <!-- Fondo animado automático (cambia cada 30 segundos) + figuras suaves -->
   <div id="capa-fondo" class="capa-fondo" aria-hidden="true">
     <img id="fondo-animado-img" src="imagenes/fondo-ondas.svg" alt="">
     <img src="imagenes/figuras-decorativas.svg" alt="" class="capa-figuras">
@@ -37,6 +37,7 @@
           <li><a href="#autoevaluacion" class="nav-link">Evaluación</a></li>
           <li><a href="#faq" class="nav-link">Apuntes</a></li>
           <li><a href="#autores" class="nav-link">Autores</a></li>
+          <li><a href="#arcade" class="nav-link">Arcade</a></li>
         </ul>
       </nav>
 
@@ -45,7 +46,6 @@
           <input type="search" id="buscador-rapido" placeholder="Buscar tema..." autocomplete="off" aria-label="Buscar temas">
           <ul id="resultados-busqueda" class="resultados-busqueda" hidden></ul>
         </div>
-        <button type="button" id="btn-fondo" class="btn-nav-accion" title="Cambiar fondo animado">Fondo: Auto</button>
         <a href="#modulos" class="badge-progreso-nav" title="Módulos completados">
           <span class="punto-vivo" aria-hidden="true"></span>
           <span id="texto-progreso-nav">0/3</span>
@@ -63,17 +63,17 @@
           <h2>Aprende HTML5, CSS3 y JavaScript con ejemplos claros y prácticos</h2>
           <p>
             Reunimos en un solo lugar lo esencial para armar una página web desde cero: apuntes directos,
-            ejemplos de código listos para probar, un laboratorio visual y un cuestionario que cambia sus preguntas en cada intento.
+            ejemplos de código listos para probar, un laboratorio visual, cuestionario aleatorio y un minijuego arcade al final.
           </p>
           <div class="acciones-hero">
             <a href="#modulos" class="boton boton-primario">Ver módulos</a>
             <a href="#laboratorio" class="boton boton-secundario">Probar laboratorio</a>
-            <a href="#autoevaluacion" class="boton boton-acento">Hacer cuestionario</a>
+            <a href="#arcade" class="boton boton-acento">Jugar Arcade</a>
           </div>
           <div class="metricas-hero">
             <div class="metrica"><strong>3</strong><span>Módulos de clase</span></div>
             <div class="metrica"><strong>15</strong><span>Preguntas en banco</span></div>
-            <div class="metrica"><strong>100%</strong><span>Adaptable a móvil</span></div>
+            <div class="metrica"><strong>1</strong><span>Juego Arcade</span></div>
           </div>
         </div>
         <div class="hero-imagen">
@@ -434,7 +434,7 @@ boton.addEventListener("click", () => {
       </div>
     </section>
 
-    <!-- Autores (3 integrantes exactos, sin textos debajo de los nombres) -->
+    <!-- Autores (Solo avatares pro y nombres exactos, sin textos debajo) -->
     <section id="autores" class="seccion-contenido">
       <div class="contenedor">
         <header class="cabecera-seccion">
@@ -444,25 +444,81 @@ boton.addEventListener("click", () => {
 
         <div class="grid-autores">
           <article class="tarjeta-autor">
-            <img src="imagenes/avatar-kevin.png" alt="Avatar Kevin Angel Villegas Valencia" class="avatar-img" width="84" height="84">
+            <img src="imagenes/avatar-kevin.svg" alt="Personaje Kevin Angel Villegas Valencia" class="avatar-img" width="110" height="110">
             <h3>Kevin Angel Villegas Valencia</h3>
           </article>
 
           <article class="tarjeta-autor">
-            <img src="imagenes/avatar-carlos.png" alt="Avatar Carlos Mario Aguirre" class="avatar-img" width="84" height="84">
+            <img src="imagenes/avatar-carlos.svg" alt="Personaje Carlos Mario Aguirre" class="avatar-img" width="110" height="110">
             <h3>Carlos Mario Aguirre</h3>
           </article>
 
           <article class="tarjeta-autor">
-            <img src="imagenes/avatar-giselle.png" alt="Avatar Giselle Paola Fonseca Suarez" class="avatar-img" width="84" height="84">
+            <img src="imagenes/avatar-giselle.svg" alt="Personaje Giselle Paola Fonseca Suarez" class="avatar-img" width="110" height="110">
             <h3>Giselle Paola Fonseca Suarez</h3>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- Videojuego Arcade Final (Personajes jugables: los 3 autores) -->
+    <section id="arcade" class="seccion-contenido fondo-alterno">
+      <div class="contenedor">
+        <header class="cabecera-seccion">
+          <h2>Zona Arcade · Caza-Código</h2>
+          <p>Selecciona a tu personaje del equipo, atrapa bloques de código bueno y esquiva los bugs rojos.</p>
+        </header>
+
+        <div class="banner-seccion">
+          <img src="imagenes/banner-arcade.png" alt="Banner del videojuego Arcade WebFácil">
+        </div>
+
+        <div class="panel-arcade">
+          <!-- Selector de personaje -->
+          <div class="selector-personajes" role="group" aria-label="Elegir personaje del juego">
+            <button type="button" class="btn-personaje activo" data-personaje="kevin">
+              <img src="imagenes/avatar-kevin.svg" alt="Kevin" width="44" height="44">
+              <span>Kevin</span>
+            </button>
+            <button type="button" class="btn-personaje" data-personaje="carlos">
+              <img src="imagenes/avatar-carlos.svg" alt="Carlos" width="44" height="44">
+              <span>Carlos</span>
+            </button>
+            <button type="button" class="btn-personaje" data-personaje="giselle">
+              <img src="imagenes/avatar-giselle.svg" alt="Giselle" width="44" height="44">
+              <span>Giselle</span>
+            </button>
+          </div>
+
+          <!-- Marcador HUD -->
+          <div class="hud-arcade">
+            <div class="hud-item"><span>Puntos</span><strong id="arcade-puntos">0</strong></div>
+            <div class="hud-item"><span>Récord</span><strong id="arcade-record">0</strong></div>
+            <div class="hud-item"><span>Vidas</span><strong id="arcade-vidas">♥♥♥</strong></div>
+            <div class="hud-item"><span>Nivel</span><strong id="arcade-nivel">1</strong></div>
+          </div>
+
+          <!-- Lienzo del juego -->
+          <div class="canvas-wrap">
+            <canvas id="canvas-arcade" width="760" height="400" aria-label="Área de juego Arcade Caza-Código"></canvas>
+            <div id="overlay-arcade" class="overlay-arcade">
+              <h3 id="overlay-titulo">¿Listo para jugar?</h3>
+              <p id="overlay-texto">Usa las flechas <strong>← →</strong> o <strong>A / D</strong> (o los botones táctiles) para atrapar <code>&lt;HTML&gt;</code>, <code>{CSS}</code> y <code>JS()</code>. Esquiva los <code>BUG</code>.</p>
+              <button type="button" id="btn-iniciar-arcade" class="boton boton-acento">Iniciar partida</button>
+            </div>
+          </div>
+
+          <!-- Controles táctiles para celular -->
+          <div class="controles-movil-arcade">
+            <button type="button" id="btn-izq-arcade" class="btn-control-tactil" aria-label="Mover a la izquierda">◀ Izquierda</button>
+            <button type="button" id="btn-der-arcade" class="btn-control-tactil" aria-label="Mover a la derecha">Derecha ▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Recursos Oficiales -->
-    <section id="recursos" class="seccion-contenido fondo-alterno">
+    <section id="recursos" class="seccion-contenido">
       <div class="contenedor">
         <header class="cabecera-seccion">
           <h2>Enlaces de Consulta</h2>

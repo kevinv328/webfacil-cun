@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none">
+  <circle cx="80" cy="80" r="76" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
+  <circle cx="80" cy="80" r="66" fill="#172554" fill-opacity="0.55"/>
+  <!-- Chaqueta oscura con cuello alto y hombros amplios -->
+  <path d="M24 146C28 114 48 102 80 102C112 102 132 114 136 146" fill="#111827" stroke="#38bdf8" stroke-width="2.5"/>
+  <path d="M56 105L80 128L104 105" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M80 128V148" stroke="#38bdf8" stroke-width="2.5"/>
+  <!-- Cuello y rostro -->
+  <rect x="69" y="88" width="22" height="18" rx="6" fill="#d9a074"/>
+  <rect x="52" y="42" width="56" height="54" rx="22" fill="#e5b186"/>
+  <!-- Cabello moderno oscuro -->
+  <path d="M48 64C48 40 60 28 80 28C100 28 112 40 112 64C106 50 96 46 80 46C64 46 54 50 48 64Z" fill="#0f172a"/>
+  <path d="M56 38C66 30 92 28 104 40" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Visor cyber azul -->
+  <rect x="56" y="60" width="48" height="14" rx="7" fill="#020617" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="62" y="65" width="14" height="4" rx="2" fill="#38bdf8"/>
+  <rect x="84" y="65" width="14" height="4" rx="2" fill="#38bdf8"/>
+  <!-- Audífonos pro -->
+  <rect x="44" y="56" width="9" height="22" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="107" y="56" width="9" height="22" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <!-- Sonrisa segura -->
+  <path d="M72 84Q80 89 88 84" stroke="#7c4a2d" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

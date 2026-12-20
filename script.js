@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Función auxiliar para que etiquetas como <nav> o <fieldset> se vean bien en desplegables
   function escaparHTML(texto) {
     return texto
       .replace(/&/g, "&amp;")
@@ -8,8 +7,9 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/"/g, "&quot;");
   }
 
-  // 1. Fondos animados cambiantes (Modo Auto + selección manual)
-  const btnFondo = document.getElementById("btn-fondo");
+  // =========================================================================
+  // 1. FONDOS ANIMADOS AUTOMÁTICOS (CAMBIAN CADA 30 SEGUNDOS SIN BOTÓN)
+  // =========================================================================
   const imgFondo = document.getElementById("fondo-animado-img");
   const listaFondosAnimados = [
     "imagenes/fondo-ondas.svg",
@@ -17,65 +17,22 @@ document.addEventListener("DOMContentLoaded", () => {
     "imagenes/fondo-red.svg",
     "imagenes/fondo-aurora.svg"
   ];
-  const modosFondo = [
-    { nombre: "Auto", tipo: "auto" },
-    { nombre: "Ondas", archivo: "imagenes/fondo-ondas.svg" },
-    { nombre: "Siluetas", archivo: "imagenes/fondo-siluetas.svg" },
-    { nombre: "Red", archivo: "imagenes/fondo-red.svg" },
-    { nombre: "Aurora", archivo: "imagenes/fondo-aurora.svg" },
-    { nombre: "Sólido", archivo: "" }
-  ];
+  let indiceFondoAuto = 0;
 
-  let indiceModo = Number(localStorage.getItem("webfacil-modo-fondo")) || 0;
-  if (indiceModo < 0 || indiceModo >= modosFondo.length) indiceModo = 0;
-  let indiceAuto = 0;
-  let intervaloAuto = null;
-
-  function cambiarImagenSuave(ruta) {
-    if (!imgFondo) return;
-    if (!ruta) {
-      imgFondo.style.opacity = "0";
-      return;
-    }
-    imgFondo.style.opacity = "0.25";
-    setTimeout(() => {
-      imgFondo.src = ruta;
-      imgFondo.style.opacity = "0.92";
-    }, 350);
+  if (imgFondo) {
+    setInterval(() => {
+      indiceFondoAuto = (indiceFondoAuto + 1) % listaFondosAnimados.length;
+      imgFondo.style.opacity = "0.2";
+      setTimeout(() => {
+        imgFondo.src = listaFondosAnimados[indiceFondoAuto];
+        imgFondo.style.opacity = "0.92";
+      }, 600);
+    }, 30000);
   }
 
-  function aplicarModoFondo(indice) {
-    if (intervaloAuto) {
-      clearInterval(intervaloAuto);
-      intervaloAuto = null;
-    }
-
-    const modo = modosFondo[indice];
-    if (btnFondo) btnFondo.textContent = `Fondo: ${modo.nombre}`;
-
-    if (modo.tipo === "auto") {
-      cambiarImagenSuave(listaFondosAnimados[indiceAuto]);
-      intervaloAuto = setInterval(() => {
-        indiceAuto = (indiceAuto + 1) % listaFondosAnimados.length;
-        cambiarImagenSuave(listaFondosAnimados[indiceAuto]);
-      }, 14000);
-    } else {
-      cambiarImagenSuave(modo.archivo);
-    }
-
-    localStorage.setItem("webfacil-modo-fondo", String(indice));
-  }
-
-  aplicarModoFondo(indiceModo);
-
-  if (btnFondo) {
-    btnFondo.addEventListener("click", () => {
-      indiceModo = (indiceModo + 1) % modosFondo.length;
-      aplicarModoFondo(indiceModo);
-    });
-  }
-
-  // 2. Buscador rápido en la barra superior
+  // =========================================================================
+  // 2. BUSCADOR RÁPIDO EN LA BARRA SUPERIOR
+  // =========================================================================
   const buscadorInput = document.getElementById("buscador-rapido");
   const listaResultados = document.getElementById("resultados-busqueda");
   const indiceTemas = [
@@ -94,7 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
     { titulo: "Laboratorio Flexbox en vivo", etiqueta: "Práctica", destino: "#laboratorio" },
     { titulo: "Autoevaluación aleatoria", etiqueta: "Quiz", destino: "#autoevaluacion" },
     { titulo: "Apuntes rápidos de clase", etiqueta: "FAQ", destino: "#faq" },
-    { titulo: "Autores del proyecto", etiqueta: "Grupo", destino: "#autores" }
+    { titulo: "Autores del proyecto", etiqueta: "Grupo", destino: "#autores" },
+    { titulo: "Videojuego Arcade Caza-Código", etiqueta: "Juego", destino: "#arcade" }
   ];
 
   if (buscadorInput && listaResultados) {
@@ -140,7 +98,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Barra de lectura, Scroll-Spy y botón volver arriba
+  // =========================================================================
+  // 3. BARRA DE LECTURA, SCROLL-SPY Y BOTÓN VOLVER ARRIBA
+  // =========================================================================
   const barraProgreso = document.getElementById("barra-progreso");
   const btnArriba = document.getElementById("btn-arriba");
   const navLinks = document.querySelectorAll(".nav-link");
@@ -170,7 +130,9 @@ document.addEventListener("DOMContentLoaded", () => {
     btnArriba.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 
-  // 4. Filtros de módulos
+  // =========================================================================
+  // 4. FILTROS, PESTAÑAS, COPIAR CÓDIGO Y MINI-RETOS DE MÓDULOS
+  // =========================================================================
   const botonesFiltro = document.querySelectorAll(".btn-filtro");
   const tarjetasModulo = document.querySelectorAll(".tarjeta-modulo");
   botonesFiltro.forEach((boton) => {
@@ -184,7 +146,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 5. Pestañas dentro de cada módulo
   tarjetasModulo.forEach((tarjeta) => {
     const botonesTab = tarjeta.querySelectorAll(".tab-btn");
     const panelesTab = tarjeta.querySelectorAll(".panel-tab");
@@ -201,7 +162,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 6. Copiar código
   document.querySelectorAll(".btn-copiar").forEach((boton) => {
     boton.addEventListener("click", async () => {
       const bloque = document.getElementById(boton.getAttribute("data-copiar"));
@@ -217,7 +177,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 7. Mini-retos en cada módulo
   document.querySelectorAll(".opciones-reto").forEach((grupo) => {
     const correcta = grupo.getAttribute("data-respuesta");
     const opciones = grupo.querySelectorAll(".btn-opcion-reto");
@@ -236,7 +195,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 8. Progreso guardado (localStorage)
+  // =========================================================================
+  // 5. PROGRESO GUARDADO (localStorage)
+  // =========================================================================
   const botonesCompletar = document.querySelectorAll(".btn-completar");
   const textoProgreso = document.getElementById("texto-progreso");
   const textoProgresoNav = document.getElementById("texto-progreso-nav");
@@ -276,7 +237,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   actualizarProgreso();
 
-  // 9. Laboratorio en vivo
+  // =========================================================================
+  // 6. LABORATORIO EN VIVO
+  // =========================================================================
   const labJustify = document.getElementById("lab-justify");
   const labRadio = document.getElementById("lab-radio");
   const labTexto = document.getElementById("lab-texto");
@@ -301,7 +264,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (labRadio) labRadio.addEventListener("input", actualizarLaboratorio);
   if (labTexto) labTexto.addEventListener("input", actualizarLaboratorio);
 
-  // 10. Evaluación aleatoria (15 preguntas -> 4 al azar, con texto escapado para que ninguna opción salga vacía)
+  // =========================================================================
+  // 7. EVALUACIÓN ALEATORIA (15 PREGUNTAS -> 4 AL AZAR)
+  // =========================================================================
   const bancoPreguntas = [
     { texto: "¿Cuál es la función principal de HTML5 en una página web?", opciones: [{ valor: "estilos", etiqueta: "Definir colores, márgenes y animaciones" }, { valor: "estructura", etiqueta: "Estructurar el contenido y el orden del documento" }, { valor: "servidor", etiqueta: "Administrar bases de datos en el servidor" }], correcta: "estructura", explicacion: "HTML5 define la estructura y el orden del contenido." },
     { texto: "¿Qué atributo vincula una etiqueta <label> con el identificador de un campo?", opciones: [{ valor: "for", etiqueta: "El atributo for" }, { valor: "href", etiqueta: "El atributo href" }, { valor: "src", etiqueta: "El atributo src" }], correcta: "for", explicacion: "El atributo 'for' enlaza <label> con el 'id' del campo." },
@@ -384,5 +349,275 @@ document.addEventListener("DOMContentLoaded", () => {
         panelResultado.className = "panel-resultado";
       });
     }
+  }
+
+  // =========================================================================
+  // 8. VIDEOJUEGO ARCADE CAZA-CÓDIGO (CON LOS 3 AUTORES COMO PERSONAJES)
+  // =========================================================================
+  const canvas = document.getElementById("canvas-arcade");
+  const ctx = canvas ? canvas.getContext("2d") : null;
+  const overlay = document.getElementById("overlay-arcade");
+  const overlayTitulo = document.getElementById("overlay-titulo");
+  const overlayTexto = document.getElementById("overlay-texto");
+  const btnIniciar = document.getElementById("btn-iniciar-arcade");
+  const elPuntos = document.getElementById("arcade-puntos");
+  const elRecord = document.getElementById("arcade-record");
+  const elVidas = document.getElementById("arcade-vidas");
+  const elNivel = document.getElementById("arcade-nivel");
+  const btnsPersonaje = document.querySelectorAll(".btn-personaje");
+  const btnIzq = document.getElementById("btn-izq-arcade");
+  const btnDer = document.getElementById("btn-der-arcade");
+
+  if (canvas && ctx) {
+    const personajes = {
+      kevin: { nombre: "Kevin", color: "#38bdf8", src: "imagenes/avatar-kevin.svg", img: new Image() },
+      carlos: { nombre: "Carlos", color: "#14b8a6", src: "imagenes/avatar-carlos.svg", img: new Image() },
+      giselle: { nombre: "Giselle", color: "#a855f7", src: "imagenes/avatar-giselle.svg", img: new Image() }
+    };
+    Object.values(personajes).forEach((p) => { p.img.src = p.src; });
+
+    let personajeActual = "kevin";
+    let jugando = false;
+    let puntos = 0;
+    let record = Number(localStorage.getItem("webfacil-arcade-record")) || 0;
+    let vidas = 3;
+    let nivel = 1;
+    let jugadorX = canvas.width / 2;
+    const jugadorY = canvas.height - 52;
+    const jugadorRadio = 28;
+    const velocidadJugador = 7.2;
+
+    let movIzq = false;
+    let movDer = false;
+    let objetos = [];
+    let particulas = [];
+    let frameCount = 0;
+    let animId = null;
+
+    if (elRecord) elRecord.textContent = String(record);
+
+    btnsPersonaje.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btnsPersonaje.forEach((b) => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        personajeActual = btn.getAttribute("data-personaje");
+        if (!jugando) dibujarEscenaBase();
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") movIzq = true;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") movDer = true;
+    });
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") movIzq = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") movDer = false;
+    });
+
+    function vincularBotonTactil(btn, setter) {
+      if (!btn) return;
+      btn.addEventListener("mousedown", () => setter(true));
+      btn.addEventListener("mouseup", () => setter(false));
+      btn.addEventListener("mouseleave", () => setter(false));
+      btn.addEventListener("touchstart", (e) => { e.preventDefault(); setter(true); }, { passive: false });
+      btn.addEventListener("touchend", () => setter(false));
+    }
+    vincularBotonTactil(btnIzq, (v) => { movIzq = v; });
+    vincularBotonTactil(btnDer, (v) => { movDer = v; });
+
+    function crearParticulas(x, y, color) {
+      for (let i = 0; i < 10; i++) {
+        particulas.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.5) * 6,
+          vida: 24,
+          color
+        });
+      }
+    }
+
+    function actualizarHUD() {
+      if (elPuntos) elPuntos.textContent = String(puntos);
+      if (elRecord) elRecord.textContent = String(record);
+      if (elVidas) elVidas.textContent = "♥".repeat(Math.max(0, vidas));
+      if (elNivel) elNivel.textContent = String(nivel);
+    }
+
+    function generarObjeto() {
+      const esBug = Math.random() < Math.min(0.28 + nivel * 0.03, 0.48);
+      const tiposBuenos = [
+        { texto: "<HTML>", color: "#fb923c", pts: 10 },
+        { texto: "{CSS}", color: "#60a5fa", pts: 15 },
+        { texto: "JS()", color: "#2dd4bf", pts: 20 }
+      ];
+      const tiposBugs = [
+        { texto: "BUG", color: "#ef4444", pts: 0 },
+        { texto: "404", color: "#f43f5e", pts: 0 }
+      ];
+      const plantilla = esBug
+        ? tiposBugs[Math.floor(Math.random() * tiposBugs.length)]
+        : tiposBuenos[Math.floor(Math.random() * tiposBuenos.length)];
+
+      objetos.push({
+        x: 42 + Math.random() * (canvas.width - 84),
+        y: -24,
+        w: 66,
+        h: 28,
+        vy: 2.3 + Math.random() * 1.4 + nivel * 0.38,
+        esBug,
+        texto: plantilla.texto,
+        color: plantilla.color,
+        pts: plantilla.pts
+      });
+    }
+
+    function dibujarEscenaBase() {
+      ctx.fillStyle = "#050811";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Cuadrícula sutil de fondo
+      ctx.strokeStyle = "rgba(38, 52, 73, 0.35)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 38) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += 38) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+
+      // Personaje
+      const p = personajes[personajeActual];
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(jugadorX, jugadorY, jugadorRadio + 3, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(jugadorX, jugadorY, jugadorRadio, 0, Math.PI * 2);
+      ctx.clip();
+      if (p.img.complete && p.img.naturalWidth > 0) {
+        ctx.drawImage(p.img, jugadorX - jugadorRadio, jugadorY - jugadorRadio, jugadorRadio * 2, jugadorRadio * 2);
+      } else {
+        ctx.fillStyle = "#0f172a";
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Nombre debajo del personaje
+      ctx.fillStyle = p.color;
+      ctx.font = "bold 12px Segoe UI, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(p.nombre, jugadorX, jugadorY + jugadorRadio + 16);
+    }
+
+    function terminarPartida() {
+      jugando = false;
+      if (animId) cancelAnimationFrame(animId);
+      if (puntos > record) {
+        record = puntos;
+        localStorage.setItem("webfacil-arcade-record", String(record));
+      }
+      actualizarHUD();
+      if (overlayTitulo) overlayTitulo.textContent = `Fin de la partida · ${puntos} pts`;
+      if (overlayTexto) overlayTexto.innerHTML = `Jugaste con <strong>${personajes[personajeActual].nombre}</strong>. Tu récord actual es <strong>${record} puntos</strong>. ¿Intentas superarlo?`;
+      if (btnIniciar) btnIniciar.textContent = "Jugar de nuevo";
+      if (overlay) overlay.removeAttribute("hidden");
+    }
+
+    function bucleJuego() {
+      if (!jugando) return;
+      frameCount++;
+
+      if (movIzq) jugadorX = Math.max(jugadorRadio + 8, jugadorX - velocidadJugador);
+      if (movDer) jugadorX = Math.min(canvas.width - jugadorRadio - 8, jugadorX + velocidadJugador);
+
+      const tasaSpawn = Math.max(22, 54 - nivel * 4);
+      if (frameCount % tasaSpawn === 0) generarObjeto();
+
+      dibujarEscenaBase();
+
+      // Actualizar y dibujar objetos
+      for (let i = objetos.length - 1; i >= 0; i--) {
+        const o = objetos[i];
+        o.y += o.vy;
+
+        // Dibujar ficha
+        ctx.fillStyle = "#0f172a";
+        ctx.strokeStyle = o.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(o.x - o.w / 2, o.y - o.h / 2, o.w, o.h, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = o.color;
+        ctx.font = "bold 13px Consolas, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(o.texto, o.x, o.y + 1);
+
+        // Colisión con el jugador
+        const dx = Math.abs(o.x - jugadorX);
+        const dy = Math.abs(o.y - jugadorY);
+        if (dx < o.w / 2 + jugadorRadio - 6 && dy < o.h / 2 + jugadorRadio - 6) {
+          if (o.esBug) {
+            vidas--;
+            crearParticulas(o.x, o.y, "#ef4444");
+            if (vidas <= 0) {
+              objetos.splice(i, 1);
+              terminarPartida();
+              return;
+            }
+          } else {
+            puntos += o.pts;
+            nivel = 1 + Math.floor(puntos / 100);
+            if (puntos > record) {
+              record = puntos;
+              localStorage.setItem("webfacil-arcade-record", String(record));
+            }
+            crearParticulas(o.x, o.y, o.color);
+          }
+          actualizarHUD();
+          objetos.splice(i, 1);
+          continue;
+        }
+
+        if (o.y > canvas.height + 30) objetos.splice(i, 1);
+      }
+
+      // Partículas
+      for (let i = particulas.length - 1; i >= 0; i--) {
+        const pt = particulas[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vida--;
+        ctx.fillStyle = pt.color;
+        ctx.globalAlpha = Math.max(0, pt.vida / 24);
+        ctx.fillRect(pt.x, pt.y, 4, 4);
+        ctx.globalAlpha = 1;
+        if (pt.vida <= 0) particulas.splice(i, 1);
+      }
+
+      animId = requestAnimationFrame(bucleJuego);
+    }
+
+    if (btnIniciar) {
+      btnIniciar.addEventListener("click", () => {
+        puntos = 0;
+        vidas = 3;
+        nivel = 1;
+        objetos = [];
+        particulas = [];
+        jugadorX = canvas.width / 2;
+        frameCount = 0;
+        jugando = true;
+        actualizarHUD();
+        if (overlay) overlay.setAttribute("hidden", "");
+        bucleJuego();
+      });
+    }
+
+    dibujarEscenaBase();
   }
 });

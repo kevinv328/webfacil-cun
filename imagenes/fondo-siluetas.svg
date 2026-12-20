@@ -7,19 +7,15 @@
     </linearGradient>
   </defs>
   <rect width="1440" height="900" fill="url(#cielo-noche)"/>
-  <!-- Luna tranquila -->
   <circle cx="1180" cy="170" r="46" fill="#38bdf8" fill-opacity="0.12"/>
   <circle cx="1180" cy="170" r="28" fill="#e2e8f0" fill-opacity="0.22"/>
-  <!-- Estrellas suaves -->
   <g fill="#cbd5e1">
     <circle cx="220" cy="130" r="1.8" opacity="0.5"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="6s" repeatCount="indefinite"/></circle>
     <circle cx="480" cy="95" r="2.2" opacity="0.4"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="8s" repeatCount="indefinite"/></circle>
     <circle cx="760" cy="160" r="1.6" opacity="0.5"><animate attributeName="opacity" values="0.3;0.85;0.3" dur="7s" repeatCount="indefinite"/></circle>
     <circle cx="960" cy="110" r="2" opacity="0.45"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="9s" repeatCount="indefinite"/></circle>
   </g>
-  <!-- Silueta de montañas lejanas -->
   <path d="M0,690 L220,540 L460,650 L740,500 L1020,630 L1260,520 L1440,610 L1440,900 L0,900 Z" fill="#131e33" fill-opacity="0.72"/>
-  <!-- Silueta de colinas cercanas con movimiento sutil -->
   <path fill="#0b1220" fill-opacity="0.9">
     <animate attributeName="d" dur="28s" repeatCount="indefinite"
       values="M0,760 C280,680 560,810 880,730 C1140,665 1300,760 1440,720 L1440,900 L0,900 Z;
